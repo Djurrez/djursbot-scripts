@@ -1,0 +1,5 @@
+# The maintainer reviews everything; tools/, sdk/ and .github/ only change through the maintainer.
+*           @Djurrez
+/tools/     @Djurrez
+/sdk/       @Djurrez
+/.github/   @Djurrez

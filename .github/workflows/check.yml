@@ -1,0 +1,86 @@
+name: check
+
+# Runs on every pull request with read-only permissions and no secrets (pull_request, never pull_request_target).
+# The result is advisory: a pull request can change this file and tools/. The checks that count run again on the
+# maintainer's machine, with the maintainer's own copy of the scanner, before anything is shipped.
+# Values from the pull request (file names, logins) only reach the shell through env variables, never through ${{ }}
+# inside a script, so a crafted file name cannot inject commands.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  EVENT: ${{ github.event_name }}
+  BASE_SHA: ${{ github.event.pull_request.base.sha }}
+  PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+  MAINTAINERS: Djurrez
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Changed files
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            git diff --name-only "$BASE_SHA"...HEAD > "$RUNNER_TEMP/files.txt"
+          else
+            git ls-files scripts > "$RUNNER_TEMP/files.txt"
+          fi
+          cat "$RUNNER_TEMP/files.txt"
+          # folder names under scripts/; anything that is not a valid name fails here instead of reaching a shell
+          grep '^scripts/' "$RUNNER_TEMP/files.txt" | cut -d/ -f2 | sort -u > "$RUNNER_TEMP/names.txt" || true
+          if grep -vE '^[a-z0-9]+(-[a-z0-9]+)*$' "$RUNNER_TEMP/names.txt"; then
+            echo "::error::script folder names must be lowercase letters, digits and dashes"; exit 1
+          fi
+      - name: Protected paths
+        if: github.event_name == 'pull_request'
+        run: |
+          if grep -E '^(tools|sdk|\.github)/' "$RUNNER_TEMP/files.txt"; then
+            case ",$MAINTAINERS," in
+              *",$PR_AUTHOR,"*) echo "::warning::maintainer change to tools/, sdk/ or .github/" ;;
+              *) echo "::error::only maintainers may change tools/, sdk/ or .github/"; exit 1 ;;
+            esac
+          fi
+          if grep -vE '^(scripts|tools|sdk|\.github)/' "$RUNNER_TEMP/files.txt"; then
+            case ",$MAINTAINERS," in
+              *",$PR_AUTHOR,"*) ;;
+              *) echo "::error::community pull requests may only change files under scripts/"; exit 1 ;;
+            esac
+          fi
+      - name: One script per pull request
+        if: github.event_name == 'pull_request'
+        run: |
+          n=$(wc -l < "$RUNNER_TEMP/names.txt")
+          if [ "$n" -gt 1 ]; then echo "::error::a pull request may touch one script folder, this one touches $n"; exit 1; fi
+      - name: Script authors
+        if: github.event_name == 'pull_request'
+        run: |
+          while IFS= read -r name; do
+            f="scripts/$name/script.properties"
+            if git cat-file -e "$BASE_SHA:$f" 2>/dev/null; then
+              authors="$(git show "$BASE_SHA:$f" | grep -E '^authors=' | cut -d= -f2- | tr -d ' \r')"
+              case ",$authors," in
+                *",$PR_AUTHOR,"*) echo "$PR_AUTHOR is an author of $name" ;;
+                *) echo "::warning::$PR_AUTHOR is not listed in authors of $name: one of them must approve" ;;
+              esac
+            else
+              echo "new script $name by $PR_AUTHOR"
+            fi
+          done < "$RUNNER_TEMP/names.txt"
+      - name: Compile and scan
+        run: |
+          set --
+          while IFS= read -r name; do [ -d "scripts/$name" ] && set -- "$@" "$name"; done < "$RUNNER_TEMP/names.txt"
+          if [ $# -eq 0 ]; then echo "no script folders to check"; exit 0; fi
+          bash tools/check.sh "$@"
