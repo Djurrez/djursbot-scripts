@@ -18,6 +18,8 @@ authors=your-github-handle
 membership=f2p
 # skills this script gives xp in (comma separated), or none
 xp=woodcutting
+# API version (sdk/API-VERSION) of the DjuRSBot client you last ran this script on; 0 = not run yet
+tested-api=144
 ```
 
 A pull request touches **one** script folder. If you are not listed in `authors` of that folder, one of the listed
@@ -26,6 +28,8 @@ authors has to approve the change in the pull request before it can be merged.
 ## Checklist
 
 - [ ] `bash tools/check.sh <name>` passes (compile + scan).
+- [ ] You ran it in your own client (`bash tools/check.sh --build <name>`, see the README) and set `tested-api` to that
+      client's API version. Say in the pull request how long and where you ran it.
 - [ ] **Every repeatable action is bounded.** The server punishes repeated pointless clicking. Count failed attempts per
       target and stop, wait or log out after a few (see the example script). Never retry forever.
 - [ ] **Look at the result of every action** (`Wait.sleepUntil(...)` returns true/false) instead of assuming it worked.
@@ -47,9 +51,10 @@ there so you get the same answer before you open a pull request. Pull requests t
 
 ## API versions
 
-`sdk/djurs-api-stub.jar` is the public API of the newest DjuRSBot release; `sdk/API-VERSION` holds its number. Your
-script needs at least the API version of the newest member it uses. When the API changes in a way that breaks a script,
-the maintainer opens an issue for its authors; a script that stays broken may be disabled.
+See [API versions](README.md#api-versions) in the README: what the files in `sdk/` are, how the minimum API of your
+script is computed, and what happens when the API changes. In short: compile against the stub, keep `tested-api`
+honest, and run your script again after a release that changes something it uses. When a release breaks a script, the
+maintainer opens an issue for its authors; a script that stays broken may be disabled.
 
 ## Terms
 

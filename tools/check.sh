@@ -1,23 +1,28 @@
 #!/usr/bin/env bash
-# Checks community scripts: folder layout, script.properties, compile against the API stub, bytecode scan.
-# Usage: bash tools/check.sh [name ...]   (no names = every folder in scripts/)
-# Needs JDK 21: javac and java on PATH (or JAVA_HOME set).
+# Checks community scripts: folder layout, script.properties, compile against the API stub, bytecode scan, minimum API.
+# Usage: bash tools/check.sh [--build] [name ...]   (no names = every folder in scripts/)
+#   --build: also write out/community-<name>.jar to test in your own client (see README, "Test in the client").
+# Needs JDK 21: javac, java and jar on PATH (or JAVA_HOME set).
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-JAVAC=javac
-JAVA=java
-if [ -n "${JAVA_HOME:-}" ]; then JAVAC="$JAVA_HOME/bin/javac"; JAVA="$JAVA_HOME/bin/java"; fi
+JAVAC=javac; JAVA=java; JAR=jar
+if [ -n "${JAVA_HOME:-}" ]; then JAVAC="$JAVA_HOME/bin/javac"; JAVA="$JAVA_HOME/bin/java"; JAR="$JAVA_HOME/bin/jar"; fi
 STUB=sdk/djurs-api-stub.jar
-[ -f "$STUB" ] || { echo "missing $STUB"; exit 2; }
+HISTORY=sdk/api-history.txt
+[ -f "$STUB" ] && [ -f "$HISTORY" ] || { echo "missing $STUB or $HISTORY"; exit 2; }
+API_VERSION="$(tr -d ' \r\n' < sdk/API-VERSION)"
+RELEASE="$(tr -d ' \r\n' < sdk/RELEASE 2>/dev/null || true)"
 
-if [ $# -eq 0 ]; then
-  set -- $(ls scripts)
-fi
+BUILD=0
+if [ "${1:-}" = "--build" ]; then BUILD=1; shift; fi
+if [ $# -eq 0 ]; then set -- $(ls scripts); fi
 
 failed=0
-fail() { echo "FAIL $name: $*"; failed=1; }
+fail() { echo "FAIL $name: $*"; [ -n "${GITHUB_ACTIONS:-}" ] && echo "::error::$name: $*"; failed=1; }
+warn() { echo "WARN $name: $*"; [ -n "${GITHUB_ACTIONS:-}" ] && echo "::warning::$name: $*"; }
 
+echo "API stub: version $API_VERSION${RELEASE:+ (DjuRSBot $RELEASE)}"
 for name in "$@"; do
   name="${name%/}"; name="${name#scripts/}"
   dir="scripts/$name"
@@ -26,11 +31,14 @@ for name in "$@"; do
   [ -d "$dir" ] || { fail "no folder $dir"; continue; }
   [ -f "$dir/README.md" ] || fail "README.md missing"
   props="$dir/script.properties"
+  tested=""
   if [ -f "$props" ]; then
     prop() { grep -E "^$1=" "$props" | head -1 | cut -d= -f2- | tr -d '\r' | sed 's/^ *//;s/ *$//'; }
     [ -n "$(prop authors)" ] || fail "script.properties: authors= is empty"
     case "$(prop membership)" in f2p|members) ;; *) fail "script.properties: membership= must be f2p or members";; esac
     [ -n "$(prop xp)" ] || fail "script.properties: xp= is empty (use none if the script gives no xp)"
+    tested="$(prop tested-api)"
+    [[ "$tested" =~ ^[0-9]+$ ]] || fail "script.properties: tested-api= must be the API version you last ran the script on"
   else
     fail "script.properties missing"
   fi
@@ -47,7 +55,7 @@ for name in "$@"; do
   fi
   out="$(mktemp -d)"
   if ! "$JAVAC" --release 21 -encoding UTF-8 -proc:none -Xlint:-options -cp "$STUB" -d "$out" "${sources[@]}"; then
-    fail "does not compile against $STUB"
+    fail "does not compile against $STUB (API $API_VERSION)"
     rm -rf "$out"; continue
   fi
   while IFS= read -r c; do
@@ -55,6 +63,33 @@ for name in "$@"; do
   done < <(find "$out" -name '*.class')
   if [ -d "$dir/resources" ]; then cp -r "$dir/resources/." "$out/"; fi
   if ! "$JAVA" tools/ScriptScan.java "$out"; then fail "bytecode scan refused it (see DENY lines above)"; fi
+  minapi="$("$JAVA" tools/ScriptScan.java --min-api "$STUB" "$HISTORY" "$out" | grep '^min-api' | head -1)"
+  need="$(echo "$minapi" | awk '{print $2}')"
+  echo "needs API $need or newer${minapi#min-api $need}"
+  if [ "$tested" = "0" ]; then
+    warn "tested-api=0: not run in a client yet"
+  elif [[ "$tested" =~ ^[0-9]+$ ]]; then
+    if [ "$tested" -gt "$API_VERSION" ]; then
+      warn "tested-api=$tested is newer than the released API $API_VERSION"
+    elif [ "$tested" -lt "$API_VERSION" ]; then
+      warn "last tested on API $tested; the newest release has API $API_VERSION: run it in the client again and raise tested-api"
+    fi
+    if [ -n "$need" ] && [ "$tested" -lt "$need" ]; then
+      fail "uses API $need but tested-api=$tested: you cannot have run it on that API"
+    fi
+  fi
+  if [ $BUILD -eq 1 ] && [ $failed -eq 0 ]; then
+    mkdir -p out
+    mf="$(mktemp)"
+    printf 'Djurs-Min-Api: %s\nDjurs-Community: %s\n' "${need:-0}" "$name" > "$mf"
+    rm -f "out/community-$name.jar"
+    if "$JAR" --create --file "out/community-$name.jar" --manifest "$mf" -C "$out" .; then
+      echo "built out/community-$name.jar"
+    else
+      fail "could not build the jar"
+    fi
+    rm -f "$mf"
+  fi
   rm -rf "$out"
 done
 

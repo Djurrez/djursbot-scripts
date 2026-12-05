@@ -188,6 +188,102 @@ public final class ScriptScan {
     }
 
     /**
+     * Minimale API-versie van een script ({@code --min-api <stub.jar> <api-history.txt> <jar of map>}): de hoogste
+     * versie uit de geschiedenis over alle API-klassen en -leden die het script gebruikt. Een lid dat via een subklasse
+     * wordt aangeroepen, telt met de klasse die het declareert (hiërarchie uit de stub). Uitvoer: {@code min-api N}
+     * en het lid dat die versie bepaalt; leden die niet in de geschiedenis staan worden genoemd.
+     */
+    private static int minApi(Path stub, Path historyFile, Path scriptPath) throws IOException {
+        Map<String, Integer> history = new HashMap<>();
+        for (String line : Files.readAllLines(historyFile)) {
+            if (line.isBlank() || line.startsWith("#")) continue;
+            int tab = line.indexOf('\t');
+            if (tab > 0) history.put(line.substring(tab + 1).trim(), Integer.parseInt(line.substring(0, tab).trim()));
+        }
+        Map<String, ClassFile> api = new HashMap<>();
+        load(stub, api, new ArrayList<>());
+        Map<String, ClassFile> own = new HashMap<>();
+        load(scriptPath, own, new ArrayList<>());
+        int need = 0;
+        String why = "";
+        Set<String> unknown = new TreeSet<>();
+        for (ClassFile cf : own.values()) {
+            Set<String> types = new HashSet<>(cf.classRefs);
+            if (cf.superName != null) types.add(cf.superName);
+            types.addAll(cf.interfaces);
+            for (String t : types) {
+                if (!t.startsWith("djurs/") || own.containsKey(t)) continue;
+                Integer v = history.get(t);
+                if (v == null) unknown.add(t);
+                else if (v > need) { need = v; why = t; }
+            }
+            for (Object[] r : cf.memberRefs) {
+                String member = (String) r[1] + r[2];
+                for (String target : resolve((String) r[0], member, own)) {
+                    if (!target.startsWith("djurs/")) continue;
+                    String decl = declaring(api, target, member);
+                    if (decl == null) continue;   // van de JDK (Enum.ordinal) of van een eigen interface: geen API
+                    String key = decl + "#" + member;
+                    Integer v = history.get(key);
+                    if (v == null) unknown.add(key);
+                    else if (v > need) { need = v; why = key; }
+                }
+            }
+        }
+        System.out.println("min-api " + need + (why.isEmpty() ? "" : "  (" + why + ")"));
+        for (String u : unknown) System.out.println("not in the API history: " + u);
+        return 0;
+    }
+
+    /**
+     * API-klassen die een script gebruikt ({@code --uses <api.jar> <jar of map>}), één per regel als bronbestand
+     * ({@code djurs/api/Bank}; geneste klassen onder hun buitenste klasse). Voor de compat-controle: welke scripts raakt
+     * een gewijzigd API-bestand.
+     */
+    private static int uses(Path apiJar, Path scriptPath) throws IOException {
+        Map<String, ClassFile> api = new HashMap<>();
+        load(apiJar, api, new ArrayList<>());
+        Map<String, ClassFile> own = new HashMap<>();
+        load(scriptPath, own, new ArrayList<>());
+        Set<String> out = new TreeSet<>();
+        for (ClassFile cf : own.values()) {
+            Set<String> types = new HashSet<>(cf.classRefs);
+            if (cf.superName != null) types.add(cf.superName);
+            types.addAll(cf.interfaces);
+            for (String t : types) if (t.startsWith("djurs/") && !own.containsKey(t)) out.add(t);
+            for (Object[] r : cf.memberRefs) {
+                String member = (String) r[1] + r[2];
+                for (String target : resolve((String) r[0], member, own)) {
+                    if (!target.startsWith("djurs/")) continue;
+                    String decl = declaring(api, target, member);
+                    if (decl != null) out.add(decl);
+                }
+            }
+        }
+        Set<String> files = new TreeSet<>();
+        for (String c : out) files.add(c.contains("$") ? c.substring(0, c.indexOf('$')) : c);
+        files.forEach(System.out::println);
+        return 0;
+    }
+
+    /** Klasse in de API-hiërarchie (vanaf {@code owner}) die het lid declareert; {@code null} als geen djurs-klasse dat doet. */
+    private static String declaring(Map<String, ClassFile> api, String owner, String member) {
+        ArrayList<String> todo = new ArrayList<>(List.of(owner));
+        Set<String> done = new HashSet<>();
+        for (int i = 0; i < todo.size(); i++) {
+            String c = todo.get(i);
+            if (!done.add(c)) continue;
+            ClassFile cf = api.get(c);
+            if (cf == null) continue;
+            if (cf.declared.contains(member)) return c;
+            if (member.startsWith("<init>")) break;   // constructors erven niet
+            if (cf.superName != null) todo.add(cf.superName);
+            todo.addAll(cf.interfaces);
+        }
+        return null;
+    }
+
+    /**
      * Controle van de regels zelf tegen een API-jar ({@code --verify-rules <djurs-api(-stub).jar>}): bestaat elke
      * djurs-klasse en elk lid met een naam in een regel echt? Een tikfout in een regel laat anders stil een gat open.
      */
@@ -341,6 +437,12 @@ public final class ScriptScan {
         }
         if (args[0].equals("--verify-rules") && args.length == 2) {
             System.exit(verifyRules(Path.of(args[1])));
+        }
+        if (args[0].equals("--uses") && args.length == 3) {
+            System.exit(uses(Path.of(args[1]), Path.of(args[2])));
+        }
+        if (args[0].equals("--min-api") && args.length == 4) {
+            System.exit(minApi(Path.of(args[1]), Path.of(args[2]), Path.of(args[3])));
         }
         boolean denied = false;
         for (String arg : args) {
