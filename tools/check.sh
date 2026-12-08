@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Checks community scripts: folder layout, script.properties, compile against the API stub, bytecode scan, minimum API.
-# Usage: bash tools/check.sh [--build] [name ...]   (no names = every folder in scripts/)
+# Usage: bash tools/check.sh [--build] [--base <git ref>] [name ...]   (no names = every folder in scripts/)
 #   --build: also write out/community-<name>.jar to test in your own client (see README, "Test in the client").
+#   --base:  compare with that commit (e.g. origin/main): a changed script needs a higher version.
 # Needs JDK 21: javac, java and jar on PATH (or JAVA_HOME set).
 set -uo pipefail
 cd "$(dirname "$0")/.."
@@ -15,8 +16,27 @@ API_VERSION="$(tr -d ' \r\n' < sdk/API-VERSION)"
 RELEASE="$(tr -d ' \r\n' < sdk/RELEASE 2>/dev/null || true)"
 
 BUILD=0
-if [ "${1:-}" = "--build" ]; then BUILD=1; shift; fi
+BASE=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --build) BUILD=1; shift ;;
+    --base) BASE="${2:-}"; shift 2 ;;
+    *) break ;;
+  esac
+done
 if [ $# -eq 0 ]; then set -- $(ls scripts); fi
+
+# MAJOR.MINOR.PATCH from the @ScriptManifest in the given files (empty if none)
+manifest_version() { grep -h -A3 "@ScriptManifest" "$@" 2>/dev/null | grep -oE 'version *= *"[^"]*"' | head -1 | sed -E 's/.*"(.*)"/\1/'; }
+# true if $1 > $2 (both MAJOR.MINOR.PATCH)
+version_gt() {
+  local IFS=.; local -a a=($1) b=($2); local i
+  for i in 0 1 2; do
+    [ "${a[$i]:-0}" -gt "${b[$i]:-0}" ] && return 0
+    [ "${a[$i]:-0}" -lt "${b[$i]:-0}" ] && return 1
+  done
+  return 1
+}
 
 failed=0
 fail() { echo "FAIL $name: $*"; [ -n "${GITHUB_ACTIONS:-}" ] && echo "::error::$name: $*"; failed=1; }
@@ -50,6 +70,29 @@ for name in "$@"; do
     case "$s" in "$dir/src/$pkg/"*) ;; *) fail "$s is outside src/$pkg/ (package ${pkg//\//.})";; esac
   done
   grep -lq "@ScriptManifest" "${sources[@]}" || fail "no class with @ScriptManifest"
+  version="$(manifest_version "${sources[@]}")"
+  if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+    fail "@ScriptManifest version must be MAJOR.MINOR.PATCH (e.g. 1.0.0), found '${version}'"
+  else
+    echo "version $version"
+    if [ ! -f "$dir/CHANGELOG.md" ]; then
+      fail "CHANGELOG.md missing"
+    else
+      top="$(grep -m1 -E '^## ' "$dir/CHANGELOG.md" | sed -E 's/^## +//; s/[[:space:]]+$//')"
+      [ "$top" = "$version" ] || fail "CHANGELOG.md must start with a section '## $version' (found '## $top')"
+    fi
+    # Against the base (pull request): changed code needs a higher version
+    if [ -n "$BASE" ] && git cat-file -e "$BASE:$dir" 2>/dev/null; then
+      if ! git diff --quiet "$BASE" -- "$dir" ':(exclude)'"$dir/README.md"; then
+        basev="$(git grep -h -A3 "@ScriptManifest" "$BASE" -- "$dir/src" 2>/dev/null | grep -oE 'version *= *"[^"]*"' | head -1 | sed -E 's/.*"(.*)"/\1/')"
+        if [ -n "$basev" ] && ! version_gt "$version" "$basev"; then
+          fail "the script changed but its version did not go up (base $basev, now $version): raise it and add a CHANGELOG.md section"
+        else
+          echo "version ${basev:-new} -> $version"
+        fi
+      fi
+    fi
+  fi
   if find "$dir" \( -name '*.jar' -o -name '*.class' -o -name '*.dll' -o -name '*.exe' -o -name '*.so' -o -name '*.dylib' \) | grep -q .; then
     fail "binary files (jar/class/dll/exe/so/dylib) are not accepted; send source code only"
   fi
@@ -81,7 +124,7 @@ for name in "$@"; do
   if [ $BUILD -eq 1 ] && [ $failed -eq 0 ]; then
     mkdir -p out
     mf="$(mktemp)"
-    printf 'Djurs-Min-Api: %s\nDjurs-Community: %s\n' "${need:-0}" "$name" > "$mf"
+    printf 'Djurs-Min-Api: %s\nDjurs-Community: %s\nDjurs-Community-Version: %s\n' "${need:-0}" "$name" "$version" > "$mf"
     rm -f "out/community-$name.jar"
     if "$JAR" --create --file "out/community-$name.jar" --manifest "$mf" -C "$out" .; then
       echo "built out/community-$name.jar"

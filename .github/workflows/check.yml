@@ -83,4 +83,4 @@ jobs:
           set --
           while IFS= read -r name; do [ -d "scripts/$name" ] && set -- "$@" "$name"; done < "$RUNNER_TEMP/names.txt"
           if [ $# -eq 0 ]; then echo "no script folders to check"; exit 0; fi
-          bash tools/check.sh "$@"
+          if [ "$EVENT" = "pull_request" ]; then bash tools/check.sh --base "$BASE_SHA" "$@"; else bash tools/check.sh "$@"; fi
