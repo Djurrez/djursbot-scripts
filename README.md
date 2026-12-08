@@ -115,7 +115,7 @@ Community scripts can only use:
 
 Not allowed: files (`java.io.File`, `java.nio.file`), network (`java.net`), reflection and method handles, native code,
 `java.awt.Robot`, your own class loaders, third-party libraries, and resources other than
-`tsv/txt/properties/json/png/md/csv`. Need to store something? Use `djurs.api.AccountStore` (per account). Need something
+`tsv/txt/properties/json/png/md/csv`. Need to store something? Use `djurs.api.AccountStore` (per account, with keys of its own per script). Need something
 the API doesn't have? Open an issue.
 
 The scan is only the first line. The client also refuses `djurs.internal` to community scripts at runtime, and every

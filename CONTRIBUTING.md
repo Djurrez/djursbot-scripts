@@ -72,7 +72,8 @@ options, overlays, pauses and the watchdog. Read the example script; it shows th
 - [ ] Long walks through `djurs.walker.Walker`.
 - [ ] No own threads. If you really need one, wrap it with `ScriptContext.wrap(...)` so stop and pause still work
       (the scan warns about threads).
-- [ ] Store data with `djurs.api.AccountStore`, not files.
+- [ ] Store data with `djurs.api.AccountStore`, not files. Your script gets its own keys automatically: it cannot read
+      or overwrite what other scripts store, and they cannot read yours.
 - [ ] No xp in skills that are not listed in `xp=`. Bury no bones, cook nothing "for the xp" unless that is the point.
 - [ ] `loop()` returns quickly (one action per round) and keeps its state in fields; long waits inside one `loop()`
       block level-up windows and pauses.
@@ -88,8 +89,17 @@ options, overlays, pauses and the watchdog. Read the example script; it shows th
 - [ ] Options with `@Option(tab, section, ...)` so the settings window stays tidy; sensible defaults; limits (`min`,
       `max`) on numbers; a cost limit on anything that spends gold.
 - [ ] An overlay (`overlay()`) with the state and xp per hour, if the script trains a skill.
-- [ ] Player-visible text in English. Translation support for community scripts is coming; you don't need to do
-      anything for it now.
+- [ ] Player-visible text in English, passed through `I18n.tr(...)` (status, log lines; option and manifest texts are
+      translated automatically). Optional: a translation in `resources/lang/<language>.tsv`, one line per text:
+      `English text<TAB>translation`, with `%d`/`%s` in the same places (`\t`, `\n` and `\\` as escapes). DjuRSBot
+      currently supports `nl` (Dutch).
+
+```text
+# resources/lang/nl.tsv
+Chopping %s	%s hakken
+Inventory full	Inventory vol
+Which tree to chop	Welke boom je hakt
+```
 - [ ] Readable code: normal names, short comments where the game does something unexpected.
 
 ## 4. Test
