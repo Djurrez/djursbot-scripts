@@ -29,7 +29,7 @@ official scripts). Players choose whether they want community scripts at all.
 ## For players
 
 - Community scripts are **off by default**. Turn them on in the launcher settings; they appear under their own heading
-  in the sidebar, with the version and the authors.
+  in the sidebar, with the version and the authors. (This setting arrives with the next DjuRSBot update.)
 - They are reviewed and scanned, but they are not written by the DjuRSBot maintainer. Use them at your own risk, like
   any bot script.
 - A script can be **disabled remotely** (for example after a bug or an API change). It then stops in your client and
