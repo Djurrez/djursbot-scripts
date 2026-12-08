@@ -23,7 +23,8 @@ official scripts). Players choose whether they want community scripts at all.
 4. **A maintainer reviews and merges.** Merging does not ship anything by itself.
 5. **The maintainer ships it**: builds the jar from the merged commit on their own machine, runs the scan again with
    their own copy of the scanner, and publishes it through the signed DjuRSBot updater. The shipped commit gets a tag
-   `<folder>/v<version>`. Players never receive a jar built by GitHub or by the author.
+   `<folder>/v<version>` and a GitHub release with that version's changelog. Players never receive a jar built by
+   GitHub or by the author.
 
 ## For players
 
@@ -44,7 +45,7 @@ Three version numbers play a role. Only the first one is yours to set.
 |---|---|---|
 | **Script version** (`1.4.2`) | `version` in `@ScriptManifest`, plus an entry in the script's `CHANGELOG.md` | you, in every pull request that changes the script |
 | **API version** (`144`) | `sdk/API-VERSION`; your script's minimum API is computed by the check | DjuRSBot releases |
-| **Shipped version** | tag `<folder>/v<version>` in this repository + the updater manifest | the maintainer, when shipping |
+| **Shipped version** | tag `<folder>/v<version>` + a GitHub release in this repository, and the updater manifest | the maintainer, when shipping |
 
 ### Script version
 
@@ -61,6 +62,9 @@ Three version numbers play a role. Only the first one is yours to set.
 - The version in `@ScriptManifest` is the only place it lives: the client shows it, bug reports quote it and the
   shipped tag uses it.
 - A merged version is not necessarily shipped. Several merged versions may go out together as the newest one.
+- **History per script**: every script has its own folder, so `git log scripts/<name>` and the GitHub history of that
+  folder show every change. Each shipped version has a tag and a release; compare two shipped versions with
+  `../../compare/<name>/v1.0.0...<name>/v1.1.0`, or see the code exactly as shipped by browsing the tag.
 
 ### API version
 
