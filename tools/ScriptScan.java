@@ -163,6 +163,8 @@ public final class ScriptScan {
                 "djurs/api/Progress#start", "djurs/api/Progress#stop", "djurs/api/GeLedger#start",
                 "djurs/api/GeLedger#stop", "djurs/api/Camera#shutdown", "djurs/api/ApiHooks",
                 "djurs/api/Notify#addListener");
+        warn("reviewer: fetches external data via the update server; check sources in @ScriptManifest (only those are allowed at runtime)",
+                "djurs/api/WebData");
         warn("reviewer: text to the player's launcher/Discord", "djurs/api/Notify#send");
         warn("reviewer: reads the player's notifications", "djurs/api/Notify#recent");
         warn("reviewer: data to the developer (opt-in, own channel)", "djurs/api/Telemetry#submit",

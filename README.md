@@ -118,6 +118,30 @@ Not allowed: files (`java.io.File`, `java.nio.file`), network (`java.net`), refl
 `tsv/txt/properties/json/png/md/csv`. Need to store something? Use `djurs.api.AccountStore` (per account, with keys of its own per script). Need something
 the API doesn't have? Open an issue.
 
+### External data (API 148, DjuRSBot 0.6.3)
+
+No `java.net`, but a script can fetch approved JSON data through the DjuRSBot server with `djurs.api.WebData`:
+
+```java
+@ScriptManifest(name = "My script", version = "1.0.0", sources = {"wiki-prices"})
+public class MyScript extends Script {
+    public int loop() {
+        WebData.get("wiki-prices", "/latest?id=1973").ifPresent(json ->
+            Log.info("high: " + json.get("data").get("1973").get("high").asLong(-1)));
+        return 60_000;
+    }
+}
+```
+
+- A community script only gets the sources it lists in `@ScriptManifest(sources = {...})`; the reviewer checks that list.
+- The server only fetches what is on its approved list (each source, path and parameter): see
+  `https://update.rslauncher.workers.dev/data-sources`. Right now: `wiki-prices` (OSRS Wiki real-time prices:
+  `/latest`, `/latest?id=<item>`, `/mapping`, `/5m`, `/1h`, `/24h`) and `wiki-mmg` (the money making guides bucket query).
+  Need another URL? Open an issue.
+- `WebData.get` blocks (default 10 s) and returns `Optional<Json>`; when it is empty, `WebData.lastError()` says why.
+  At most 30 requests per minute per script, one at a time; responses are cached for the time the server allows.
+  Don't call it from a `@Subscribe` method.
+
 The scan is only the first line. The client also refuses `djurs.internal` to community scripts at runtime, and every
 pull request is read by a reviewer. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full checklist, including the
 bot-protection rules.
