@@ -27,6 +27,8 @@ Hammer/saw missing; going to the GE.	Hamer/zaag ontbreekt; naar de GE.
 heading to %s	naar %s
 heading to %s (%s)	naar %s (%s)
 Hotspot %d (varb %d): %s at %s options=%s	Hotspot %d (varb %d): %s op %s opties=%s
+Hotspot %d is unreachable; walking closer.	Hotspot %d is onbereikbaar; walker gaat dichterbij.
+Hotspot %d at %s stays unreachable.	Hotspot %d van %s blijft onbereikbaar.
 Hotspot %d not done yet (varb %d), retrying next round.	Hotspot %d nog niet klaar (varb %d), volgende ronde opnieuw.
 Hotspots at %s are not progressing (varbits %s).	Hotspots van %s komen niet verder (varbits %s).
 Interface %s: %s	Interface %s: %s

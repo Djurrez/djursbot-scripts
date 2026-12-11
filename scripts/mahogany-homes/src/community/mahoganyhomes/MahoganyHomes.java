@@ -45,7 +45,7 @@ import djurs.walker.Walker;
  */
 @ScriptManifest(
         name = "Mahogany Homes",
-        version = "0.1.0",
+        version = "0.1.1",
         author = "b3scared",
         description = "Mahogany Homes: buys all supplies on the GE (planks, steel bars, hammer, saw, teleports) and completes Beginner/Novice contracts."
 )
@@ -1071,6 +1071,8 @@ public class MahoganyHomes extends StateMachineScript<MahoganyHomes.State> {
     private int repairMiss;
     private long repairProgressAt;
     private int repairStaleReads;
+    private long lastReachWalkAt;
+    private int reachFailures;
 
     private int stapRepair() {
         if (home == null) {
@@ -1133,6 +1135,7 @@ public class MahoganyHomes extends StateMachineScript<MahoganyHomes.State> {
                         idx + 1, varbs[idx], act, obj.position(), obj.options()));
             }
             if (obj.interact(act)) {
+                reachFailures = 0;
                 int before = varbs[idx];
                 boolean done;
                 if ("Remove".equals(act)) {
@@ -1164,7 +1167,29 @@ public class MahoganyHomes extends StateMachineScript<MahoganyHomes.State> {
                 }
                 return Wait.reactionMs();
             }
+            // The click never went out ("I can't reach that!"): walk towards the
+            // client's tile inside the house first. A closed door or a wall between
+            // us and the hotspot makes the reach check give up; the walker opens
+            // doors and paths around. If that does not help, approach the hotspot.
             repairMiss++;
+            reachFailures++;
+            if (debug) {
+                Log.info(I18n.tr("Hotspot %d is unreachable; walking closer.", idx + 1));
+            }
+            if (reachFailures > 15) {
+                stop(I18n.tr("Hotspot %d at %s stays unreachable.", idx + 1, home.clientName));
+                return -1;
+            }
+            long walkNow = System.currentTimeMillis();
+            if (walkNow - lastReachWalkAt >= 1200) {
+                lastReachWalkAt = walkNow;
+                if (reachFailures % 2 == 1) {
+                    Walker.step(home.npcTile, 1);
+                } else {
+                    Walker.step(obj.position(), 1);
+                }
+            }
+            return 700;
         }
 
         if (waitingOnVarb) {
@@ -1310,6 +1335,8 @@ public class MahoganyHomes extends StateMachineScript<MahoganyHomes.State> {
         repairProgressAt = 0;
         repairStaleReads = 0;
         repairMiss = 0;
+        reachFailures = 0;
+        lastReachWalkAt = 0;
         java.util.Arrays.fill(lastVarbs, 99);
     }
 
@@ -1570,6 +1597,8 @@ public class MahoganyHomes extends StateMachineScript<MahoganyHomes.State> {
         phase = 0;
         attempts = 0;
         stuck = 0;
+        reachFailures = 0;
+        lastReachWalkAt = 0;
         if (debug) {
             Log.info(I18n.tr("State -> %s: %s", next, reason));
         }
