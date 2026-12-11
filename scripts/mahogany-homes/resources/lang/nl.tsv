@@ -1,0 +1,69 @@
+# Dutch translation for Mahogany Homes (English text<TAB>translation)
+%s not found to complete the contract.	%s niet gevonden om het contract af te ronden.
+%s not found; going to Amy.	%s niet gevonden; naar Amy.
+[Mahogany Homes stopped] %s	[Mahogany Homes gestopt] %s
+Bank: too few %s (%d in bank, %d needed); going to the GE.	Bank: te weinig %s (%d in bank, %d nodig); naar de GE.
+Completed the maximum of %d contracts.	Maximaal %d contracten gedaan.
+Completing at %s.	Afronden bij %s.
+Construction level %d.	Construction level %d.
+Contract %d done at %s in %s (%d repairs total).	Contract %d klaar bij %s in %s (totaal %d reparaties).
+Contract giver not found near %s.	Contractgever niet gevonden bij %s.
+Contract: %s in %s (%s).	Contract: %s in %s (%s).
+Could not reach %s; going to Amy.	Kon %s niet bereiken; naar Amy.
+Could not reach a contract giver.	Kon geen contractgever bereiken.
+Dialogue choice: %s	Dialoogkeuze: %s
+Dialogue found: home=%s, tier=%d.	Dialoog gevonden: huis=%s, tier=%d.
+Dialogue options: %s	Dialoogopties: %s
+Dialogue text: %s	Dialoogtekst: %s
+Dialogue with %s won't start.	Gesprek met %s start niet.
+GE done: %d offers.	GE klaar: %d biedingen.
+GE: %s	GE: %s
+GE: buying (%s)	GE: inkopen (%s)
+GE: not bought: %s	GE: niet gekocht: %s
+GE: nothing needed, going to the bank.	GE: niets nodig, door naar de bank.
+GE: planks %d (%s), bars %d, coins %d.	GE: planken %d (%s), baren %d, munten %d.
+Getting a contract from %s (%s).	Contract halen bij %s (%s).
+Hammer/saw missing; going to the GE.	Hamer/zaag ontbreekt; naar de GE.
+heading to %s	naar %s
+heading to %s (%s)	naar %s (%s)
+Hotspot %d (varb %d): %s at %s options=%s	Hotspot %d (varb %d): %s op %s opties=%s
+Hotspot %d not done yet (varb %d), retrying next round.	Hotspot %d nog niet klaar (varb %d), volgende ronde opnieuw.
+Hotspots at %s are not progressing (varbits %s).	Hotspots van %s komen niet verder (varbits %s).
+Interface %s: %s	Interface %s: %s
+Loadout: %d %s, %d bars, hammer=%s, saw=%s.	Loadout: %d %s, %d baren, hamer=%s, zaag=%s.
+looking for %s	%s zoeken
+looking for hotspots at %s	hotspots zoeken bij %s
+Mahogany Homes started: stop at level %d, max tier %d.	Mahogany Homes gestart: stop op level %d, max tier %d.
+No bank found from %s.	Geen bank gevonden vanaf %s.
+No contract received from %s.	Geen contract gekregen van %s.
+No teleport to %s; walking.	Geen teleport naar %s; we lopen.
+Not enough %s in the bank and the GE can't supply enough (coins too low?).	Te weinig %s in de bank en de GE levert niet genoeg (munten te laag?).
+Not registered yet; going to Amy in Falador first.	Nog niet aangemeld; eerst naar Amy in Falador.
+opening the bank	bank openen
+Reached stop level %d (level %d).	Stopniveau %d bereikt (level %d).
+Skills necklace teleport did not arrive; continuing on foot.	Skills-necklace-teleport kwam niet aan; verder met lopen.
+Skills necklace: Fishing Guild not in the menu %s.	Skills-necklace: Fishing Guild niet in het menu %s.
+Skills necklace: no destination menu.	Skills-necklace: geen bestemmingsmenu.
+Stairs: %s via %s at %s.	Trap: %s via %s op %s.
+Start: Construction %d, tier %s.	Start: Construction %d, tier %s.
+State -> %s: %s	Fase -> %s: %s
+stopped: %s	gestopt: %s
+Teleport to %s did not arrive (tablet used); continuing on foot.	Teleport naar %s kwam niet aan (tablet wel gebruikt); verder met lopen.
+Teleport: %s.	Teleport: %s.
+Teleport: skills necklace -> Fishing Guild (Ardougne).	Teleport: skills-necklace -> Fishing Guild (Ardougne).
+The bank at the GE won't open (temporarily blocked).	De bank bij de GE wil niet open (tijdelijk geblokkeerd).
+The bank won't open.	De bank wil niet open.
+The completion dialogue with %s is stuck.	Het afrondingsgesprek bij %s loopt vast.
+The contract dialogue never gives an assignment.	Het contractgesprek komt niet tot een opdracht.
+Tools are missing and the GE can't supply them (coins too low?).	Gereedschap ontbreekt en de GE levert het niet (munten te laag?).
+Varbits %s: %s	Varbits %s: %s
+waiting for house data	wachten op huisdata
+waiting for skill data	wachten op skilldata
+waiting for varbit	wachten op varbit
+Waiting for varbit update on hotspot %d (varb %d, options=%s).	Wacht op varbit-update hotspot %d (varb %d, opties=%s).
+Walking to %s is stuck.	Lopen naar %s zit vast.
+walking to the bank	lopen naar de bank
+Walking to the bank is stuck.	Lopen naar de bank zit vast.
+walking to the GE	lopen naar de GE
+Walking to the Grand Exchange is stuck.	Lopen naar de Grand Exchange zit vast.
+Withdrawing planks failed.	Planken opnemen lukt niet.
