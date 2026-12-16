@@ -1,0 +1,72 @@
+# Dutch translation for Prayer - Libation bowl (English text<TAB>translation)
+Prayer 30+: turns bones into blessed bone shards and sacrifices them at the libation bowl in the Teomat, with bank trips and optional GE buying.	Prayer 30+: maakt van botten blessed bone shards en offert die bij de libation bowl in de Teomat, met banktrips en naar keuze kopen op de GE.
+Bones	Botten
+Which bones to use from the bank (and to buy, if buying is on).	Welke botten uit de bank gebruikt worden (en gekocht, als kopen aan staat).
+Second type of bones	Tweede soort botten
+Another type of bones to use from the bank; None = only the first type.	Nog een soort botten uit de bank; None = alleen de eerste soort.
+Stop at level	Stop bij level
+Stop once Prayer reaches this level; 0 = until all bones and shards are used.	Stop zodra Prayer dit level haalt; 0 = tot alle botten en shards op zijn.
+Buy bones	Botten kopen
+Buy the first type of bones on the Grand Exchange, once per start, when the bank is nearly out of them.	Koop de eerste soort botten op de Grand Exchange, een keer per start, als de bank er bijna geen meer heeft.
+Bones to buy	Aantal botten kopen
+How many bones to buy.	Hoeveel botten er gekocht worden.
+Buy supplies	Voorraad kopen
+Buy missing jugs of wine, a chisel and (for sunfire wine) splinters and a pestle and mortar.	Koop ontbrekende jugs of wine, een chisel en (voor sunfire wine) splinters en een pestle and mortar.
+Keep coins in bank	Munten in de bank houden
+Cost limit: nothing is bought when the estimated price would leave fewer coins than this.	Kostenlimiet: er wordt niets gekocht als er volgens de geschatte prijs minder munten dan dit overblijven.
+Wine	Wijn
+Use sunfire wine	Sunfire wine gebruiken
+Add 2 sunfire splinters to each jug: 6 instead of 5 xp per shard.	Doe 2 sunfire splinters in elke jug: 6 in plaats van 5 xp per shard.
+Started: Prayer %d, bones: %s / %s.	Gestart: Prayer %d, botten: %s / %s.
+Stopped: %d Prayer xp gained.	Gestopt: %d Prayer-xp gekregen.
+Bones broken	Botten gebroken
+Wine trips	Wijntrips
+Waiting for the game data	Wachten op de spelgegevens
+Prayer %d is needed for the libation bowl.	Prayer %d is nodig voor de libation bowl.
+Blessing superior dragon bones needs Prayer 70.	Superior dragon bones zegenen vraagt Prayer 70.
+Reached stop level %d.	Stoplevel %d bereikt.
+GE: buying %d x %s.	GE: %d x %s kopen.
+Buying on the GE failed: %s	Kopen op de GE mislukt: %s
+The quest Children of the Sun is needed to enter Varlamore.	De quest Children of the Sun is nodig om Varlamore in te komen.
+No bones chosen: using shards only	Geen botten gekozen: alleen shards gebruiken
+Could not empty the inventory	Kon de inventory niet legen
+Not enough coins to buy bones and keep %d in the bank.	Niet genoeg munten om botten te kopen en %d in de bank te houden.
+Cost limit: buying %d bones instead of %d.	Kostenlimiet: %d botten kopen in plaats van %d.
+Still stock for about %d x %s: using that first.	Nog voorraad voor ongeveer %d x %s: die eerst gebruiken.
+Done: no bones or shards left in the bank.	Klaar: geen botten of shards meer in de bank.
+Supplies cost about %d coins; that leaves fewer than %d in the bank.	Voorraad kost ongeveer %d munten; dan blijven er minder dan %d in de bank over.
+No bank found	Geen bank gevonden
+Walking to the bank	Naar de bank lopen
+Opening the bank	Bank openen
+The bank won't open.	De bank gaat niet open.
+The bank did not open	De bank ging niet open
+There is no chisel in the bank.	Er ligt geen chisel in de bank.
+Virilis needs %d coins to un-note the bones.	Virilis vraagt %d munten om de botten te un-noten.
+Could not withdraw %s	Kon %s niet opnemen
+Bones trip: %d bones.	Bottentrip: %d botten.
+No jugs of wine left; %d shards remain.	Geen jugs of wine meer; nog %d shards over.
+Wine trip %d: %d shards, %d jugs.	Wijntrip %d: %d shards, %d jugs.
+A dialogue does not close.	Een dialoog gaat niet dicht.
+Could not drop an empty jug	Kon een lege jug niet droppen
+Done: all bones and shards are used.	Klaar: alle botten en shards zijn op.
+%d shards left, out of wine: going to the bank.	Nog %d shards, wijn op: naar de bank.
+Making sunfire wine	Sunfire wine maken
+Could not make sunfire wine	Sunfire wine maken lukte niet
+Walking to %s	Naar %s lopen
+Un-noting bones at Virilis	Botten un-noten bij Virilis
+Out of coins to un-note the bones.	Geen munten meer om de botten te un-noten.
+Virilis did not un-note the bones	Virilis heeft de botten niet ge-un-noted
+Blessing	Zegenen
+Blessing did not work	Zegenen lukte niet
+The chisel is missing from the inventory.	De chisel zit niet in de inventory.
+Breaking bones	Botten breken
+Breaking the bones did not work	Botten breken lukte niet
+Sacrificing shards	Shards offeren
+%s not found	%s niet gevonden
+Filling the bowl	Bowl vullen
+Could not fill the bowl	Kon de bowl niet vullen
+Restoring prayer points	Prayer bijvullen
+Could not restore prayer points	Kon prayer niet bijvullen
+Walking does not get close enough to %s.	Lopen brengt je niet dicht genoeg bij %s.
+Could not walk to %s.	Kon niet naar %s lopen.
+Failed too often: %s	Te vaak mislukt: %s
