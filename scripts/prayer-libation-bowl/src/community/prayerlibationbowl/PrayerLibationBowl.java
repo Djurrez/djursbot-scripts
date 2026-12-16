@@ -45,7 +45,7 @@ import djurs.walker.Walker;
  */
 @ScriptManifest(
         name = "Prayer - Libation bowl",
-        version = "0.1.0",
+        version = "0.1.1",
         author = "b3scared",
         description = "Prayer 30+: turns bones into blessed bone shards and sacrifices them at the libation bowl in the Teomat, with bank trips and optional GE buying."
 )
@@ -54,9 +54,10 @@ public class PrayerLibationBowl extends Script {
     // ------------------------------------------------------------------
     // Places (OSRS Wiki map pins)
     // ------------------------------------------------------------------
-    private static final WorldPoint AT_ALTAR = new WorldPoint(1436, 3144, 0);
+    private static final WorldPoint AT_ALTAR = new WorldPoint(1432, 3144, 0);
     private static final WorldPoint AT_VIRILIS = new WorldPoint(1442, 3154, 0);
-    private static final WorldPoint AT_BOWL = new WorldPoint(1458, 3188, 0);
+    /** In front of the bowl (1457, 3187), where the game puts you; the south side is behind the wall. */
+    private static final WorldPoint AT_BOWL = new WorldPoint(1457, 3188, 0);
     private static final WorldPoint AT_SHRINE = new WorldPoint(1449, 3171, 0);
 
     private static final int SEARCH_RANGE = 40;
@@ -600,9 +601,12 @@ public class PrayerLibationBowl extends Script {
             return restorePrayer();
         }
         GameObject bowl = findObject(BOWL_IDS, "libation bowl");
-        if (bowl == null || far(bowl.position())) {
+        if (!atBowl()) {
             setStatus(I18n.tr("Walking to %s", "Libation bowl"));
-            return approach("Libation bowl", bowl == null ? null : bowl.position(), AT_BOWL);
+            return walk(AT_BOWL, 1);
+        }
+        if (bowl == null) {
+            return miss(I18n.tr("%s not found", "Libation bowl"));
         }
         int shards = Inventory.quantity(SHARDS_ID);
         setStatus(I18n.tr("Sacrificing shards"));
@@ -759,6 +763,11 @@ public class PrayerLibationBowl extends Script {
                     return o.name() != null && o.name().toLowerCase(Locale.ROOT).contains(name);
                 })
                 .nearest(SEARCH_RANGE);
+    }
+
+    private static boolean atBowl() {
+        WorldPoint me = Players.position();
+        return me.y() >= AT_BOWL.y() - 1 && me.distanceTo(AT_BOWL) <= 3;
     }
 
     private static boolean far(WorldPoint p) {
