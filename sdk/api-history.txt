@@ -6795,9 +6795,11 @@
 1	djurs/script/Overlay#header(Ljava/lang/String;)Ldjurs/script/Overlay;
 48	djurs/script/Overlay#horizontal()Ldjurs/script/Overlay;
 172	djurs/script/Overlay#icon(I)Ldjurs/script/Overlay;
+173	djurs/script/Overlay#perHour(JJ)Ljava/lang/String;
 1	djurs/script/Overlay#row(Ljava/lang/String;Ljava/lang/Object;)Ldjurs/script/Overlay;
 49	djurs/script/Overlay#side()Ldjurs/script/Overlay;
 1	djurs/script/Overlay#skills(Ldjurs/api/XpTracker;)Ldjurs/script/Overlay;
+173	djurs/script/Overlay#skills(Ldjurs/api/XpTracker;I)Ldjurs/script/Overlay;
 172	djurs/script/Overlay#slot(ILjava/lang/String;JZ)Ldjurs/script/Overlay;
 172	djurs/script/Overlay#subtitle(Ljava/lang/String;)Ldjurs/script/Overlay;
 1	djurs/script/Overlay#thousands(J)Ljava/lang/String;
