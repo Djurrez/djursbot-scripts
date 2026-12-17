@@ -7503,6 +7503,7 @@
 35	djurs/walker/WalkerConfig#<init>(Ljava/util/Set;ZLjava/util/function/BiPredicate;Ljava/util/function/Predicate;IZIIIZZZ)V
 38	djurs/walker/WalkerConfig#<init>(Ljava/util/Set;ZLjava/util/function/BiPredicate;Ljava/util/function/Predicate;IZIIIZZZI)V
 114	djurs/walker/WalkerConfig#<init>(Ljava/util/Set;ZLjava/util/function/BiPredicate;Ljava/util/function/Predicate;IZIIIZZZIZLjava/util/Set;I)V
+174	djurs/walker/WalkerConfig#<init>(Ljava/util/Set;ZLjava/util/function/BiPredicate;Ljava/util/function/Predicate;IZIIIZZZIZLjava/util/Set;IZI)V
 1	djurs/walker/WalkerConfig#DEFAULT_TYPES:Ljava/util/Set;
 1	djurs/walker/WalkerConfig#avoidWilderness()Z
 1	djurs/walker/WalkerConfig#defaults()Ldjurs/walker/WalkerConfig;
@@ -7512,6 +7513,7 @@
 1	djurs/walker/WalkerConfig#enable([Ldjurs/walker/TransportType;)Ldjurs/walker/WalkerConfig;
 1	djurs/walker/WalkerConfig#equals(Ljava/lang/Object;)Z
 1	djurs/walker/WalkerConfig#hashCode()I
+174	djurs/walker/WalkerConfig#keepFreeSlots()I
 1	djurs/walker/WalkerConfig#keepPrayerOnArrival()Z
 1	djurs/walker/WalkerConfig#maxExplored()I
 1	djurs/walker/WalkerConfig#maxSearchMillis()I
@@ -7526,11 +7528,13 @@
 1	djurs/walker/WalkerConfig#teleportPenalty()I
 1	djurs/walker/WalkerConfig#toString()Ljava/lang/String;
 1	djurs/walker/WalkerConfig#transportFilter()Ljava/util/function/Predicate;
+174	djurs/walker/WalkerConfig#travelStock()Z
 1	djurs/walker/WalkerConfig#types()Ljava/util/Set;
 35	djurs/walker/WalkerConfig#wildernessExplicit()Z
 1	djurs/walker/WalkerConfig#withAvoidWilderness(Z)Ldjurs/walker/WalkerConfig;
 1	djurs/walker/WalkerConfig#withEarlyFinish(I)Ldjurs/walker/WalkerConfig;
 38	djurs/walker/WalkerConfig#withEatWhenAttackedBelow(I)Ldjurs/walker/WalkerConfig;
+174	djurs/walker/WalkerConfig#withKeepFreeSlots(I)Ldjurs/walker/WalkerConfig;
 1	djurs/walker/WalkerConfig#withKeepPrayerOnArrival(Z)Ldjurs/walker/WalkerConfig;
 1	djurs/walker/WalkerConfig#withMembers(Z)Ldjurs/walker/WalkerConfig;
 114	djurs/walker/WalkerConfig#withProtectPrayerBelow(I)Ldjurs/walker/WalkerConfig;
@@ -7541,6 +7545,7 @@
 1	djurs/walker/WalkerConfig#withTeleportPenalty(I)Ldjurs/walker/WalkerConfig;
 1	djurs/walker/WalkerConfig#withTeleports(Z)Ldjurs/walker/WalkerConfig;
 1	djurs/walker/WalkerConfig#withTransportFilter(Ljava/util/function/Predicate;)Ldjurs/walker/WalkerConfig;
+174	djurs/walker/WalkerConfig#withTravelStock(Z)Ldjurs/walker/WalkerConfig;
 1	djurs/walker/WalkerConfig#withTypes(Ljava/util/Set;)Ldjurs/walker/WalkerConfig;
 1	djurs/walker/WalkerData
 1	djurs/walker/WalkerData#collision()Ldjurs/walker/CollisionMap;
