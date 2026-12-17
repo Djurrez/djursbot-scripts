@@ -1,0 +1,117 @@
+# Dutch translation for Mage Training Arena (English text<TAB>translation)
+Magic 33+: earns pizazz points in all four rooms for a rune pouch, Bones to Peaches, infinity, wands or your own point goal, and buys the reward.	Magic 33+: verdient pizazz-punten in alle vier de kamers voor een rune pouch, Bones to Peaches, infinity, wands of je eigen puntendoel, en koopt de beloning.
+Goal	Doel
+Save for	Sparen voor
+What you want from the shop. For a wand the lower wands you don't have yet are included.	Wat je uit de winkel wilt. Bij een wand tellen de lagere wands mee die je nog niet hebt.
+Buy the reward	Beloning kopen
+Off = only earn the points and stop, so you can buy it yourself.	Uit = alleen de punten verdienen en stoppen, zodat je zelf kunt kopen.
+Own points	Eigen punten
+points	punten
+Play until you have this many points. 0 = skip this room.	Speel door tot je zoveel punten hebt. 0 = deze kamer overslaan.
+Use staffs	Staffs gebruiken
+Wields a staff of air, fire, earth or water (or a battle/mystic staff) per room, so you don't need those runes.	Draagt per kamer een staff of air, fire, earth of water (of een battle/mystic staff), zodat je die runes niet nodig hebt.
+Buy missing staffs	Ontbrekende staffs kopen
+Buys the basic elemental staffs you don't have on the Grand Exchange.	Koopt de gewone elemental staffs die je niet hebt op de Grand Exchange.
+Buy runes	Runes kopen
+Buys all runes that are still needed on the Grand Exchange.	Koopt alle runes die nog nodig zijn op de Grand Exchange.
+Keep coins in bank	Munten in de bank houden
+Cost limit: nothing is bought when the estimated price would leave fewer coins than this.	Kostenlimiet: er wordt niets gekocht als er volgens de geschatte prijs minder munten dan dit overblijven.
+Eat below	Eten onder
+Eats bananas or peaches below this percentage in the Creature Graveyard, and goes on until 15% above it.	Eet in de Creature Graveyard bananen of perziken onder dit percentage, en gaat door tot 15% erboven.
+Status	Status
+Mazes	Doolhoven
+Started: Magic %d, goal: %s.	Gestart: Magic %d, doel: %s.
+Stopped: points %s, %d Magic xp gained.	Gestopt: punten %s, %d Magic xp verdiend.
+Stopped in the Graveyard: logged out, because the falling bones keep hurting you.	Gestopt in de Graveyard: uitgelogd, omdat de vallende botten je blijven raken.
+Stopped in the Graveyard and logging out failed: walk out of the room yourself!	Gestopt in de Graveyard en uitloggen lukt niet: loop zelf de kamer uit!
+Logging out at the stop failed: %s	Uitloggen bij het stoppen mislukt: %s
+Fill in how many points you want under Own points.	Vul bij Eigen punten in hoeveel punten je wilt.
+Magic %d is needed for %s, you have %d.	Magic %d is nodig voor %s, je hebt %d.
+The standard spellbook is needed	Het standaard spellbook is nodig
+Waiting for the room	Wachten op de kamer
+In the arena, but no room recognised	In de arena, maar geen kamer herkend
+Break coming up	Pauze komt eraan
+Walking to the arena to read the points	Naar de arena lopen om de punten te lezen
+The points in the lobby are not readable	De punten in de lobby zijn niet leesbaar
+Done: enough points for %s.	Klaar: genoeg punten voor %s.
+Done: %s.	Klaar: %s.
+%s: %d / %d points	%s: %d / %d punten
+The bank did not open	De bank ging niet open
+Bank: checking what you already have	Bank: kijken wat je al hebt
+You already have: %s.	Je hebt al: %s.
+Still to buy: %s.	Nog te kopen: %s.
+Taking runes for %s	Runes pakken voor %s
+The staff can't be wielded: going on without it.	De staff kan niet aan: verder zonder.
+No runes for %s: %s	Geen runes voor %s: %s
+Runes and staffs cost about %d coins; that leaves fewer than %d in the bank. Nothing bought.	Runes en staffs kosten ongeveer %d munten; dan blijft er minder dan %d in de bank. Niets gekocht.
+Buying on the GE for about %d coins: runes %s, staffs %s.	Kopen op de GE voor ongeveer %d munten: runes %s, staffs %s.
+Taking your own weapon back	Eigen wapen terugpakken
+Could not wield your own weapon again; it is in the bank.	Kon je eigen wapen niet terugpakken; het ligt in de bank.
+Buying on the GE failed: %s	Kopen op de GE mislukt: %s
+Not bought: %s	Niet gekocht: %s
+Walking to the portals	Naar de portalen lopen
+%s is not visible: set the spellbook back to the main menu	%s is niet te zien: zet het spellbook terug op het hoofdmenu
+Entering: %s	Naar binnen: %s
+Could not enter %s	Kon niet naar binnen in %s
+Spellbook back to the main menu	Spellbook terug naar het hoofdmenu
+Talking to the Entrance Guardian	Praten met de Entrance Guardian
+The Entrance Guardian doesn't talk	De Entrance Guardian praat niet
+A dialogue does not close.	Een dialoog sluit niet.
+Bought: %s	Gekocht: %s
+Buying: %s	Kopen: %s
+Could not take off %s	Kon %s niet afdoen
+%s to hand in was not found	%s om in te leveren is niet gevonden
+The bank does not close	De bank gaat niet dicht
+The shop of the Rewards Guardian does not open	De winkel van de Rewards Guardian gaat niet open
+%s was not found in the shop	%s is niet gevonden in de winkel
+Could not select %s	Kon %s niet aanklikken
+%s was not received	%s is niet ontvangen
+Could not empty the inventory	Kon de inventory niet legen
+Out of runes in %s.	Runes op in %s.
+Leaving: %s	Kamer uit: %s
+%d%% hp left and the exit does not work	Nog %d%% hp en de uitgang werkt niet
+Exit not found	Uitgang niet gevonden
+The exit does not work	De uitgang werkt niet
+Maze not recognised	Doolhof niet herkend
+This maze is not known: taking another one	Dit doolhof is niet bekend: een ander nemen
+Maze solved	Doolhof opgelost
+The maze is not finished where expected: taking another one	Het doolhof eindigt niet waar verwacht: een ander nemen
+Walking around the maze (%d moves left)	Om het doolhof lopen (nog %d zetten)
+Could not reach the side of the maze	Kon de kant van het doolhof niet bereiken
+Telekinetic Grab (%d moves left)	Telekinetic Grab (nog %d zetten)
+Could not cast on the statue	Kon de spreuk niet op het beeld gebruiken
+The statue did not move	Het beeld bewoog niet
+Looking for the maze	Doolhof zoeken
+The Maze Guardian was not found	De Maze Guardian is niet gevonden
+Next maze	Volgend doolhof
+Could not start a new maze	Kon geen nieuw doolhof starten
+The table with values is not readable	De tabel met waarden is niet leesbaar
+Dropping worthless items	Waardeloze items droppen
+Could not drop the worthless items	Kon de waardeloze items niet droppen
+Waiting for new values	Wachten op nieuwe waarden
+Cupboard not found	Kast niet gevonden
+Searching a cupboard	Kast doorzoeken
+Could not search the cupboard	Kon de kast niet doorzoeken
+Alching (%d)	Alchen (%d)
+%s did not work	%s lukte niet
+Depositing coins	Munten inleveren
+Could not deposit the coins	Kon de munten niet inleveren
+Taking a dragonstone	Dragonstone pakken
+Looking for shapes	Vormen zoeken
+No pile of shapes found	Geen stapel vormen gevonden
+Taking shapes	Vormen pakken
+Could not take a shape	Kon geen vorm pakken
+Enchanting (%d)	Enchanten (%d)
+Depositing orbs	Orbs inleveren
+Could not deposit the orbs	Kon de orbs niet inleveren
+Eating (%d%% hp)	Eten (%d%% hp)
+Eating did not work	Eten lukte niet
+%d%% hp and nothing to eat: leaving the room	%d%% hp en niets te eten: kamer uit
+No pile of bones found	Geen stapel botten gevonden
+Taking bones (%d fruit)	Botten pakken (%d fruit)
+Could not take bones	Kon geen botten pakken
+Depositing fruit	Fruit inleveren
+Could not deposit the fruit	Kon het fruit niet inleveren
+Could not walk to %s	Kon niet naar %s lopen
+%s: logging out	%s: uitloggen
+%s: leaving the Graveyard first, then stopping	%s: eerst de Graveyard uit, dan stoppen
