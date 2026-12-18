@@ -6824,6 +6824,7 @@
 38	djurs/quest/Quest#isQuestItem(I)Z
 38	djurs/quest/Quest#items()Ljava/util/List;
 38	djurs/quest/Quest#keepDefault()Ljava/util/function/Predicate;
+201	djurs/quest/Quest#keepOwnGear(Z)V
 38	djurs/quest/Quest#lastSafeTile:Ldjurs/coords/WorldPoint;
 38	djurs/quest/Quest#level(Ldjurs/api/model/Skill;)I
 38	djurs/quest/Quest#msSinceHit()J
