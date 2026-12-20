@@ -643,10 +643,12 @@
 1	djurs/api/Cannon#lastRefusal()Ljava/lang/String;
 1	djurs/api/Cannon#object()Ldjurs/api/model/GameObject;
 1	djurs/api/Cannon#pickUp()Z
+202	djurs/api/Cannon#pickUp(Ljava/util/function/BooleanSupplier;)Z
 1	djurs/api/Cannon#position()Ldjurs/coords/WorldPoint;
 1	djurs/api/Cannon#refill(I)Z
 1	djurs/api/Cannon#repair()Z
 1	djurs/api/Cannon#setUp()Z
+202	djurs/api/Cannon#setUp(Ljava/util/function/BooleanSupplier;)Z
 1	djurs/api/Chat
 1	djurs/api/Chat#findGameMessage(JLjava/util/function/Predicate;)Ldjurs/api/Chat$Entry;
 1	djurs/api/Chat#gameMessagesSince(J)Ljava/util/List;
@@ -6817,6 +6819,7 @@
 38	djurs/quest/Quest#fights()Z
 38	djurs/quest/Quest#fleeing()Z
 75	djurs/quest/Quest#gearUp()Z
+203	djurs/quest/Quest#getsLocally(Ldjurs/quest/ItemReq;I)Z
 38	djurs/quest/Quest#has(I)Z
 38	djurs/quest/Quest#hasFight()Z
 38	djurs/quest/Quest#id()Ldjurs/api/Quests$Quest;
@@ -6986,6 +6989,7 @@
 118	djurs/quest/StepQuest#bankAhead()Z
 38	djurs/quest/StepQuest#bankAllExcept([I)Ljava/lang/Runnable;
 38	djurs/quest/StepQuest#carriesOnly([I)Z
+205	djurs/quest/StepQuest#clickTry(Ljava/lang/String;ILjava/lang/String;Ljava/util/function/BooleanSupplier;)Z
 38	djurs/quest/StepQuest#combine(II)Ljava/lang/Runnable;
 38	djurs/quest/StepQuest#converse([Ljava/lang/String;)Ljava/lang/Runnable;
 38	djurs/quest/StepQuest#custom(Ljava/lang/Runnable;)Ljava/lang/Runnable;
@@ -7688,6 +7692,13 @@
 1	djurs/walker/Requirements$QuestRequirement#quest()Ljava/lang/String;
 1	djurs/walker/Requirements$QuestRequirement#state()Ljava/lang/String;
 1	djurs/walker/Requirements$QuestRequirement#toString()Ljava/lang/String;
+204	djurs/walker/RevenantFee
+204	djurs/walker/RevenantFee#<init>(IJ)V
+204	djurs/walker/RevenantFee#at()J
+204	djurs/walker/RevenantFee#equals(Ljava/lang/Object;)Z
+204	djurs/walker/RevenantFee#gp()I
+204	djurs/walker/RevenantFee#hashCode()I
+204	djurs/walker/RevenantFee#toString()Ljava/lang/String;
 1	djurs/walker/RunSupplies
 130	djurs/walker/TeleportAudit
 130	djurs/walker/TeleportAudit#DEFAULT_TYPES:Ljava/util/Set;
@@ -7849,6 +7860,7 @@
 1	djurs/walker/Walker#isWalking()Z
 1	djurs/walker/Walker#lastInterruptReason()Ljava/lang/String;
 1	djurs/walker/Walker#lastPath()Ldjurs/walker/Path;
+204	djurs/walker/Walker#lastRevenantFee()Ldjurs/walker/RevenantFee;
 1	djurs/walker/Walker#prepareTeleport(Ldjurs/coords/WorldPoint;)Ljava/lang/String;
 1	djurs/walker/Walker#prepareTeleport(Ldjurs/coords/WorldPoint;Ldjurs/walker/WalkerConfig;)Ljava/lang/String;
 1	djurs/walker/Walker#reset()V
@@ -7895,6 +7907,7 @@
 114	djurs/walker/WalkerConfig#<init>(Ljava/util/Set;ZLjava/util/function/BiPredicate;Ljava/util/function/Predicate;IZIIIZZZIZLjava/util/Set;I)V
 174	djurs/walker/WalkerConfig#<init>(Ljava/util/Set;ZLjava/util/function/BiPredicate;Ljava/util/function/Predicate;IZIIIZZZIZLjava/util/Set;IZI)V
 188	djurs/walker/WalkerConfig#<init>(Ljava/util/Set;ZLjava/util/function/BiPredicate;Ljava/util/function/Predicate;IZIIIZZZIZLjava/util/Set;IZIZ)V
+204	djurs/walker/WalkerConfig#<init>(Ljava/util/Set;ZLjava/util/function/BiPredicate;Ljava/util/function/Predicate;IZIIIZZZIZLjava/util/Set;IZIZI)V
 1	djurs/walker/WalkerConfig#DEFAULT_TYPES:Ljava/util/Set;
 188	djurs/walker/WalkerConfig#avoidMulti()Z
 1	djurs/walker/WalkerConfig#avoidWilderness()Z
@@ -7915,6 +7928,7 @@
 1	djurs/walker/WalkerConfig#quests()Ljava/util/function/BiPredicate;
 114	djurs/walker/WalkerConfig#reserve([I)Ldjurs/walker/WalkerConfig;
 114	djurs/walker/WalkerConfig#reservedItems()Ljava/util/Set;
+204	djurs/walker/WalkerConfig#revenantFee()I
 32	djurs/walker/WalkerConfig#shantayPassOnly()Z
 114	djurs/walker/WalkerConfig#supplyTrips()Z
 1	djurs/walker/WalkerConfig#teleportPenalty()I
@@ -7932,6 +7946,7 @@
 1	djurs/walker/WalkerConfig#withMembers(Z)Ldjurs/walker/WalkerConfig;
 114	djurs/walker/WalkerConfig#withProtectPrayerBelow(I)Ldjurs/walker/WalkerConfig;
 1	djurs/walker/WalkerConfig#withQuests(Ljava/util/function/BiPredicate;)Ldjurs/walker/WalkerConfig;
+204	djurs/walker/WalkerConfig#withRevenantFee(I)Ldjurs/walker/WalkerConfig;
 1	djurs/walker/WalkerConfig#withSearchLimit(II)Ldjurs/walker/WalkerConfig;
 32	djurs/walker/WalkerConfig#withShantayPassOnly(Z)Ldjurs/walker/WalkerConfig;
 114	djurs/walker/WalkerConfig#withSupplyTrips(Z)Ldjurs/walker/WalkerConfig;
