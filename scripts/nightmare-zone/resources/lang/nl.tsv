@@ -1,0 +1,114 @@
+# Dutch translation for Nightmare Zone (English text<TAB>translation)
+Earns Nightmare Zone points for imbues with your own gear: Protect from Melee first, then overloads and absorptions at 1 HP.	Verdient met je eigen gear Nightmare Zone-punten voor imbues: eerst Protect from Melee, daarna overloads en absorptions op 1 HP.
+Goal	Doel
+Combat	Gevecht
+Supplies	Spullen
+Method	Methode
+Start phase	Startfase
+Absorption phase	Absorptiefase
+points	punten
+potions	flesjes
+pcs	stuks
+Stop at points	Stop bij punten
+Stop once you have this many reward points, for example 650,000 for an archers ring.	Stop zodra je zoveel punten hebt, bijvoorbeeld 650.000 voor een archers ring.
+Maximum dreams	Maximaal aantal dreams
+Cost limit: each dream takes 26,000 coins from Dominic's coffer. Counts from the start of the script.	Kostenlimiet: elke dream kost 26.000 coins uit Dominic's coffer. Telt vanaf de start van het script.
+Phase	Fase
+AUTO: Protect from Melee first, and absorptions as soon as there are enough points.	AUTO: eerst Protect from Melee, en absorptions zodra er genoeg punten zijn.
+Accept the bosses right away	Bosses meteen accepteren
+Off = the first time in each phase the script waits until you have set the bosses and accepted. On = your last choice is always used.	Uit = de eerste keer in elke fase wacht het script tot jij de bosses hebt gezet en geaccepteerd. Aan = altijd je laatste keuze gebruiken.
+Take power-ups	Power-ups pakken
+Zapper and Recurrent damage. Never Ultimate force: those kills give no points.	Zapper en Recurrent damage. Nooit Ultimate force: die kills geven geen punten.
+Use an offensive prayer	Aanvallend gebed gebruiken
+The best one for your weapon. More damage, but about twice as many prayer potions.	Het beste voor je wapen. Meer schade, maar ongeveer twee keer zoveel prayer potions.
+Eat below	Eten onder
+Eat when your hitpoints drop below this.	Eet als je hitpoints hieronder komen.
+Refill absorption below	Absorptie bijvullen onder
+The script then drinks up to about 900.	Het script drinkt dan door tot ongeveer 900.
+Prayer potions	Prayer potions
+Super restore(4), otherwise Prayer potion(4).	Super restore(4), anders Prayer potion(4).
+Boost potions	Boost-potions
+Only in the start phase: Super combat potion(4), Ranging potion(4) or Magic potion(4), depending on your weapon.	Alleen in de startfase: Super combat potion(4), Ranging potion(4) of Magic potion(4), afhankelijk van je wapen.
+Food	Eten
+Name as in the bank.	Naam zoals in de bank.
+Amount of food	Aantal eten
+For damage that gets past the prayer.	Voor schade die langs het gebed komt.
+Overloads	Overloads
+One potion lasts 20 minutes and costs 6,000 points.	Een flesje duurt 20 minuten en kost 6.000 punten.
+Absorptions	Absorptions
+One potion costs 4,000 points.	Een flesje kost 4.000 punten.
+Goal %s points, now %s, coffer %dk	Doel %s punten, nu %s, coffer %dk
+Died (%d): safe in a dream, going on from the lobby	Dood (%d): veilig in een dream, we gaan door vanuit de lobby
+Status	Status
+Points	Punten
+This dream	Deze dream
+Dreams	Dreams
+Absorption	Absorptie
+Dream %d started, phase %s, %d overload and %d absorption doses	Dream %d begonnen, fase %s, %d doses overload en %d doses absorption
+Dream over after %d min (%s), %s points in total	Dream klaar na %d min (%s), %s punten in totaal
+ended by itself	vanzelf afgelopen
+goal reached: %s points. Imbue your items at the rewards chest	doel gehaald: %s punten. Imbue je items bij de rewards chest
+the prayers could not be turned off	de gebeden gaan niet uit
+Walking to the Nightmare Zone	Naar de Nightmare Zone lopen
+walk to the Nightmare Zone	naar de Nightmare Zone lopen
+maximum number of dreams reached (%d)	maximaal aantal dreams gehaald (%d)
+not enough coins in Dominic's coffer (%dk): a dream costs 26,000, put them in yourself	te weinig coins in Dominic's coffer (%dk): een dream kost 26.000, leg ze er zelf in
+failed %d times: %s	%d keer mislukt: %s
+Again (%d/%d): %s	Opnieuw (%d/%d): %s
+Choosing a dream with Dominic	Een dream kiezen bij Dominic
+talk to Dominic	met Dominic praten
+unknown choice with Dominic: %s. Choose Rumble, Customisable - hard once yourself	onbekende keuze bij Dominic: %s. Kies zelf een keer Rumble, Customisable - hard
+Dream ready (%d of at most %d)	Dream klaargezet (%d van maximaal %d)
+choose a dream	een dream kiezen
+Starting the dream	Dream beginnen
+the dream does not start	de dream begint niet
+drink from the vial	van het flesje drinken
+open the boss menu	het bossmenu openen
+Set the bosses and accept the menu yourself. Only these on: %s	Zet zelf de bosses goed en accepteer het menu. Alleen deze aan: %s
+the bosses were not set within 10 minutes	de bosses zijn niet binnen 10 minuten gezet
+Your turn: set these bosses and accept: %s	Jij bent: zet deze bosses aan en accepteer: %s
+Accepting the bosses	Bosses accepteren
+find the button in the boss menu	de knop in het bossmenu vinden
+accept the boss menu	het bossmenu accepteren
+not enough points for the potions (%s): set Phase to AUTO or START	te weinig punten voor de potions (%s): zet Fase op AUTO of START
+Buying potions (%s points)	Potions kopen (%s punten)
+open the rewards chest	de rewards chest openen
+open the Benefits tab	het tabblad Benefits openen
+buy potions	potions kopen
+Bought %d of %d doses of %s, %s points left	%d van %d doses %s gekocht, %s punten over
+Taking %s from the barrel	%s uit de ton halen
+take %s from the barrel	%s uit de ton halen
+no room in the inventory for %s	geen plek in de inventory voor %s
+the start phase needs Protect from Melee (Prayer 43)	de startfase heeft Protect from Melee nodig (Prayer 43)
+Walking to the bank	Naar de bank lopen
+walk to the bank	naar de bank lopen
+Opening the bank	Bank openen
+open the bank	de bank openen
+Taking supplies	Spullen pakken
+no Super restore(4) or Prayer potion(4) in the bank for the start phase	geen Super restore(4) of Prayer potion(4) in de bank voor de startfase
+No Locator orb or Dwarven rock cake in the bank: without 1 HP the absorptions run out much faster	Geen Locator orb of Dwarven rock cake in de bank: zonder 1 HP gaan de absorptions veel sneller op
+You are not wearing ice gloves: you need them if you fight Fareed with ranged or melee	Je draagt geen ice gloves: die heb je nodig als je Fareed met ranged of melee bevecht
+Ready for phase %s with %s	Klaar voor fase %s met %s
+no weapon worn: put on the gear you want to use first	geen wapen aan: doe eerst de gear aan die je wilt gebruiken
+no points for 5 minutes (out of ammunition or runes, or broken gear?)	5 minuten geen punten (munitie of runes op, of kapotte gear?)
+Leaving the dream: %s	Dream verlaten: %s
+could not leave the dream (%s)	de dream verlaten lukt niet (%s)
+%s points this dream, %s per hour, %d overload and %d absorption doses left	%s punten deze dream, %s per uur, nog %d doses overload en %d doses absorption
+goal reached	doel gehaald
+close to the maximum per dream	bijna het maximum per dream
+enough points for overloads and absorptions	genoeg punten voor overloads en absorptions
+out of prayer	prayer op
+out of absorptions	absorptions op
+Walking to the middle	Naar het midden lopen
+Protect from Melee could not be turned on	Protect from Melee gaat niet aan
+drinking absorption does not work	absorption drinken lukt niet
+Drinking absorption (%d)	Absorption drinken (%d)
+drinking an overload does not work	een overload drinken lukt niet
+Drinking an overload	Overload drinken
+Lowering hitpoints to 1 (%d)	Hitpoints naar 1 (%d)
+Taking a power-up	Power-up pakken
+Fighting %s	Vechten met %s
+No damage on %s, trying another one	Geen schade op %s, een ander doel
+Waiting for bosses	Wachten op bosses
+Attacking %s	%s aanvallen
+Stopped: %s	Gestopt: %s
