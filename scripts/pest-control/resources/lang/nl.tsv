@@ -1,0 +1,124 @@
+# Dutch translation for Pest Control (English text<TAB>translation)
+Plays Pest Control for Void Knight points with melee, ranged or magic gear from your bank.	Speelt Pest Control voor Void Knight-punten met melee-, ranged- of magic-gear uit je bank.
+Goal	Doel
+Points	Punten
+points	punten
+Stop at points	Stop bij punten
+Top 250, robe 250, gloves 150, helms 200 each. A set with one helm is 850.	Top 250, robe 250, gloves 150, helm 200 per stuk. Een set met een helm is 850.
+Boat	Boot
+AUTO: the highest one your combat level allows.	AUTO: de hoogste die je combat level toelaat.
+World	Wereld
+344 is the Pest Control world. 0 = stay on the current world.	344 is de Pest Control-wereld. 0 = op de huidige wereld blijven.
+Maximum games	Maximum aantal potjes
+Games	Potjes
+games	potjes
+Stops after this many games, also without reaching the points. Limits what you spend on ammunition or runes.	Stopt na zoveel potjes, ook als de punten niet gehaald zijn. Beperkt wat je aan munitie of runen uitgeeft.
+Combat	Gevecht
+Style	Stijl
+Combat style	Vechtstijl
+With melee the script walks up to the portal. Magic uses autocast.	Met melee loopt het script tot naast het portaal. Magic gebruikt autocast.
+Use an offensive prayer	Aanvalsgebed gebruiken
+Your prayer is restored after every game.	Je prayer wordt na elk potje weer aangevuld.
+Activity	Activiteit
+Attack monsters below	Monsters aanvallen onder
+At 0% you get no points.	Op 0% krijg je geen punten.
+Gates	Poorten
+Close gates behind you	Poorten achter je sluiten
+Keeps monsters away from the Void Knight. Not when a teammate wants to pass.	Houdt monsters weg bij de Void Knight. Niet als er een teamgenoot door de poort wil.
+Supplies	Spullen
+Gear	Uitrusting
+Choose gear for me	Uitrusting zelf kiezen
+Takes the best gear for the style from your bank and deposits your inventory. Off = fight with what you wear.	Pakt het beste uit je bank voor de vechtstijl en stort je rugzak. Uit = vechten met wat je draagt.
+Weapon	Wapen
+Melee weapon	Melee-wapen
+Name as in the bank. Empty = the best one.	Naam zoals in de bank. Leeg = het beste.
+Ranged weapon	Ranged-wapen
+Magic staff	Magic-staf
+Stock	Voorraad
+Ammunition	Munitie
+Only used with the ranged weapon named above. Empty = the best that fits.	Alleen bij het ranged-wapen hierboven. Leeg = de beste die past.
+Amount to take	Meenemen
+pcs	stuks
+This much ammunition, or runes for this many casts. Nearly out = back to the bank.	Zoveel munitie, of runen voor zoveel spreuken. Bijna op = terug naar de bank.
+Maximum cost per shot	Hoogstens per schot
+The script does not pick more expensive ammunition or spells. Does not apply to the ammunition named above.	Duurdere munitie of spreuken kiest het script niet. Geldt niet voor de munitie hierboven.
+Goal: %d points	Doel: %d punten
+Status	Status
+Gained	Verdiend
+%d with points of %d	%d met punten van %d
+goal reached: %d points. Buy your rewards from the Void Knight at the outpost	doel gehaald: %d punten. Koop je beloningen bij de Void Knight op de buitenpost
+maximum number of games reached (%d)	maximum aantal potjes gehaald (%d)
+combat level %d is too low for this boat (%d)	combat level %d is te laag voor deze boot (%d)
+no weapon worn: put on your gear first	geen wapen aan: trek eerst je uitrusting aan
+dialogue: %s	gesprek: %s
+cannot hop to world %d; hop yourself or set World to 0	wisselen naar wereld %d lukt niet; wissel zelf of zet Wereld op 0
+Hopping to world %d	Naar wereld %d
+hopping to world %d failed (%d/6)	wisselen naar wereld %d lukte niet (%d/6)
+nearly out of ammunition or runes: back to the bank	munitie of runen bijna op: terug naar de bank
+Walking to the boat	Naar de boot
+find the gangplank	de loopplank vinden
+walk to the boat. Go to the Void Knights' Outpost yourself (squire in Port Sarim)	naar de boot lopen. Ga zelf naar de Void Knights' Outpost (squire in Port Sarim)
+Boarding	Aan boord gaan
+board the boat	aan boord gaan
+Walking to the bank	Naar de bank
+walk to the bank	naar de bank lopen
+Opening the bank	Bank openen
+open the bank	de bank openen
+Putting on gear	Uitrusting aantrekken
+take the gear, the bank closed	uitrusting pakken, de bank ging dicht
+cannot leave the boat	van boord gaan lukt niet
+points: %d (was %d)	punten: %d (was %d)
+Goal reached, leaving the boat	Doel gehaald, van boord
+Leaving the boat to get gear	Van boord om uitrusting te pakken
+Waiting for departure	Wachten op vertrek
+15 minutes on the boat without a start: too few players on world %d	15 minuten in de boot zonder start: te weinig spelers op wereld %d
+failed 6 times: %s	6 keer mislukt: %s
+retrying (%d/6): %s	opnieuw (%d/6): %s
+game %d started	potje %d begonnen
+game %d over after %d s, portals destroyed %s, order %s, lowest activity %d%%, gates opened %d closed %d	potje %d klaar na %d s, portalen kapot %s, volgorde %s, laagste activiteit %d%%, poorten open %d dicht %d
+no portal left	geen portaal over
+attack %s	aanvallen %s
+wait at %s	klaarstaan bij %s
+Spinner at %s	Spinner bij %s
+Portal %s	Portaal %s
+activity %d%%	activiteit %d%%
+waiting for the shield of %s	wachten op het schild van %s
+portal gone, so destroyed: %s	portaal weg, dus kapot: %s
+portal just destroyed	portaal net kapot
+Walking to %s	Naar %s
+stuck at %d,%d on the way to %s, fighting what is there	staat vast op %d,%d onderweg naar %s, vecht met wat er staat
+stuck on the way	vast onderweg
+shield down: %s	schild weg: %s
+portal destroyed: %s	portaal kapot: %s
+saw a portal without shield: %s	portaal zonder schild gezien: %s
+Fighting %s (%s)	Vechten met %s (%s)
+no damage on %s, trying something else	geen schade op %s, even iets anders
+Opening the %s gate	Poort %s openen
+open	open
+done by someone else	al gedaan door een ander
+Closing the %s gate	Poort %s sluiten
+closed	dicht
+done	gelukt
+clicked, nothing changed	geklikt, niets veranderd
+click failed	klik mislukt
+%s gate %s: %s	poort %s %s: %s
+plan: %s	plan: %s
+Stopped: %s	Gestopt: %s
+purple (west)	paars (west)
+blue (east)	blauw (oost)
+yellow (south-east)	geel (zuidoost)
+red (south-west)	rood (zuidwest)
+west	west
+east	oost
+south	zuid
+magic only works with the standard spellbook	magic werkt alleen met het gewone spellbook
+no usable weapon found for %s	geen bruikbaar wapen gevonden voor %s
+no weapon found for %s, now wearing: %s	geen wapen gevonden voor %s, nu aan: %s
+gear (%s): %s	uitrusting (%s): %s
+not enough ammunition or runes for a game (at least %d)	te weinig munitie of runen voor een potje (minstens %d)
+%s cannot autocast %s, looking for another staff	%s kan %s niet autocasten, andere staf zoeken
+could not empty the inventory completely	rugzak niet helemaal leeg gekregen
+cannot use %s, choosing the best other weapon	%s is niet te gebruiken, het beste andere wapen wordt gekozen
+could not wear the ammunition: %s	munitie aantrekken mislukt: %s
+no spell with enough runes in the bank (at least %d casts, at most %d gp each)	geen spreuk met genoeg runen in de bank (minstens %d keer, hoogstens %d gp per keer)
+could not take the runes for %s	runen pakken mislukt voor %s
