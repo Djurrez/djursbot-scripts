@@ -2390,7 +2390,6 @@
 1	djurs/api/LootPolicy#newStackMinValue(I)Ldjurs/api/LootPolicy;
 117	djurs/api/LootPolicy#onSafespot(Ljava/util/function/BooleanSupplier;)Ldjurs/api/LootPolicy;
 1	djurs/api/LootPolicy#only([I)Ldjurs/api/LootPolicy;
-208	djurs/api/LootPolicy#ownDrops(Z)Ldjurs/api/LootPolicy;
 117	djurs/api/LootPolicy#pauseAfterLoot(II)Ldjurs/api/LootPolicy;
 1	djurs/api/LootPolicy#radius(I)Ldjurs/api/LootPolicy;
 117	djurs/api/LootPolicy#rareDrops(Z)Ldjurs/api/LootPolicy;
@@ -2402,7 +2401,6 @@
 1	djurs/api/LootPolicy#telegrabRange(I)Ldjurs/api/LootPolicy;
 1	djurs/api/LootPolicy#upTo(II)Ldjurs/api/LootPolicy;
 1	djurs/api/LootPolicy#urgent([I)Ldjurs/api/LootPolicy;
-208	djurs/api/LootPolicy#urgentValue(I)Ldjurs/api/LootPolicy;
 117	djurs/api/LootPolicy#waitForDrop(J)Ldjurs/api/LootPolicy;
 232	djurs/api/LootPolicy#waitOnlyIfFree(Z)Ldjurs/api/LootPolicy;
 1	djurs/api/LootPolicy#wants(ILjava/lang/String;ILjava/lang/String;)Z
