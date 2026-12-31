@@ -61,7 +61,7 @@ import java.util.Map;
  */
 @ScriptManifest(
         name = "Wealthy Citizen",
-        version = "1.0.0",
+        version = "1.0.1",
         author = "ziplexx",
         description = "Thieving 50+: pickpockets Wealthy citizens in the Fortis Bazaar. Uses urchin distractions for AFK auto-pickpocketing or steals actively, and can high alch while waiting.",
         onDeath = ScriptManifest.DeathPolicy.STOP
@@ -111,6 +111,13 @@ public class WealthyCitizen extends Script {
     private static final String COIN_POUCH_NAME = "coin pouch";
     private static final String DODGY_NECKLACE = "Dodgy necklace";
     private static final int DODGY_NECKLACE_ID = 21143;
+
+    // Only these known pickpocket loot items may ever be dropped; gear, runes, teleports and supplies never are.
+    private static final String[] DROPPABLE_LOOT_NAMES = {
+            "House keys",
+            "Clue scroll (easy)",
+            "Scroll box (easy)"
+    };
 
     // Urchins that distract a Wealthy citizen: Leo (Bazaar), Julia (east), Aurelia (south).
     private static final int[] URCHIN_IDS = {13306, 13307, 13308};
@@ -309,7 +316,7 @@ public class WealthyCitizen extends Script {
         if (startFood != null) {
             this.foodName = startFood.name();
         }
-        Log.info("Wealthy Citizen 1.0.0 start: level=%d, xp=%d, position=%s, npcs=%s, radius=%d, AFK=%s, activeBetween=%s, alch=%s ('%s'), fallback=%ds, eatBelow=%d%%, bank=%s, tile=%s, food=%s, necklaces=%d/%d, cooldown=%dms, stun=%dms",
+        Log.info("Wealthy Citizen 1.0.1 start: level=%d, xp=%d, position=%s, npcs=%s, radius=%d, AFK=%s, activeBetween=%s, alch=%s ('%s'), fallback=%ds, eatBelow=%d%%, bank=%s, tile=%s, food=%s, necklaces=%d/%d, cooldown=%dms, stun=%dms",
                 level(), this.startXp, Players.position(), this.npcNames, this.searchRadius,
                 this.afkMode, this.activeWhileWaiting, this.alchWhileWaiting, this.alchItem,
                 this.activeFallbackSeconds, this.eatBelowHp, this.autoBank, this.spot,
@@ -1615,6 +1622,10 @@ public class WealthyCitizen extends Script {
                 ? Math.max(0, this.foodPerTrip - currentFood)
                 : Inventory.emptySlots();
         foodWanted = Math.min(foodWanted, Inventory.emptySlots());
+        if (foodWanted <= 0 && currentFood == 0 && (this.eatBelowHp > 0 || this.foodPerTrip > 0)) {
+            closeBank();
+            return finish("No room in the inventory for food. Free up space, lower the necklace target or turn off high alchemy.");
+        }
         if (foodWanted > 0) {
             Item food = findBankFood();
             if (food != null) {
@@ -1673,17 +1684,6 @@ public class WealthyCitizen extends Script {
                     && norm(item.name()).equals(wanted));
             if (exact != null) {
                 return exact;
-            }
-        }
-        for (String pref : this.preferredFoodNames) {
-            final String wanted = norm(pref);
-            if (wanted.isEmpty()) {
-                continue;
-            }
-            Item partial = Bank.get(item -> item != null && item.quantity() > 0
-                    && norm(item.name()).contains(wanted));
-            if (partial != null) {
-                return partial;
             }
         }
         Item best = null;
@@ -1978,7 +1978,7 @@ public class WealthyCitizen extends Script {
             return true;
         }
         for (String keep : this.keepNames) {
-            if (name.equals(keep)) {
+            if (name.startsWith(keep)) {
                 return true;
             }
         }
@@ -1989,11 +1989,25 @@ public class WealthyCitizen extends Script {
         return item.id() == COINS || norm(item.name()).equals("coins");
     }
 
-    private boolean isDroppableItem(Item item) {
-        if (!this.dropLoot || Items.isNoted(item.id())) {
+    private boolean isKnownLoot(Item item) {
+        if (item == null || item.name() == null) {
             return false;
         }
-        return !isFood(item) && !isCoin(item) && !isKept(item) && !isCoinPouch(item);
+        String name = norm(item.name());
+        for (String loot : DROPPABLE_LOOT_NAMES) {
+            if (name.startsWith(norm(loot))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private boolean isDroppableItem(Item item) {
+        if (!this.dropLoot || item == null || item.quantity() <= 0 || Items.isNoted(item.id())) {
+            return false;
+        }
+        return isKnownLoot(item) && !isKept(item) && !isFood(item) && !isCoin(item)
+                && !isCoinPouch(item) && !isAlchSupply(item) && !isNecklace(item);
     }
 
     private boolean hasDroppable() {

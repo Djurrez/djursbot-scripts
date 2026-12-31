@@ -22,8 +22,9 @@ distractions.
   opens them during a distraction so the auto-pickpocket does not stall at the pouch limit.
 - **Food and necklaces:** eats below the configured HP, equips a Dodgy necklace, and banks to restock food and
   necklaces. There is no Grand Exchange trip: if the bank has no Dodgy necklaces, it warns once and continues without.
-- **Loot:** dropping is off by default. House keys and clue scrolls are kept and banked; with *Drop loot* on, anything
-  not in *Keep items*, food, coins, pouches or alch supplies is dropped when the inventory fills up.
+- **Loot:** dropping is off by default. With *Drop loot* on, only known pickpocket loot (house keys, easy clue scrolls
+  and scroll boxes) that is not in *Keep items* is dropped when the inventory fills up. Gear, alch supplies, runes,
+  teleports, food, coins, pouches and necklaces are never dropped.
 - **Overlay:** phase, steals, level, xp and xp/h, HP and food, necklaces, pouches, alch status, mode, tile, bank trips
   and the stop reason.
 
@@ -60,14 +61,16 @@ distractions.
 - **High alch while waiting** - only in AFK mode: alch between distractions instead of stealing actively while the
   supplies last (default on).
 - **Alch item** - exact item name to alch (default `Yew longbow`).
-- **Alch noted too** - only enable if your server allows alching noted items; normal OSRS does not (default off).
+- **Alch noted too** - only enable if your server allows alching noted items; in normal OSRS noted items cannot be
+  alched (default off).
 
 ### Food and banking
 - **Eat below HP %** - eat food when HP drops below this percentage. `0` = never eat (default 55).
 - **Auto-bank when out of food** - walk to the nearest bank, deposit loot, restock food and return to the pickpocket
   tile when the food runs out (default on).
-- **Food from bank** - food to withdraw, e.g. `Shark` or `Jug of wine`; multiple names separated by commas. Empty = the
-  food you started with, otherwise the best food in the bank (default `Shark`).
+- **Food from bank** - exact food name to withdraw, e.g. `Shark` or `Jug of wine`; multiple names separated by commas.
+  Empty = the food you started with. If none of the named foods are in the bank, the best food in the bank is used;
+  partial names are not matched, so `Shark` never picks `Raw shark` (default `Shark`).
 - **Food to restock to** - fill up to this many food items after a bank trip. `0` = fill every free slot (default 8).
 - **Dodgy necklace target** - keep this many Dodgy necklaces on you (one is worn); the script banks to restock when
   they run out. `0` = no automatic restocking (default 15).
@@ -78,11 +81,13 @@ distractions.
 ### Loot
 - **Open coin pouches at** - open coin pouches automatically when you carry this many. `28` is the default limit; with
   the Ardougne diary it can be 56, 84 or 140. `0` = never open automatically (default 28).
-- **Drop loot** - drop loot when the inventory fills up; off = keep house keys and clues and bank them (default off).
+- **Drop loot** - drop known pickpocket loot when the inventory fills up; off = keep house keys and clues and bank them.
+  Only house keys, easy clue scrolls and scroll boxes can be dropped, and only when they are not in *Keep items*
+  (default off).
 - **Drop at free slots <=** - drop loot as soon as there are this many free slots or fewer. `0` = only when the
   inventory is completely full (default 0).
-- **Keep items** - comma-separated item names that are never dropped (default
-  `Clue scroll (easy),Scroll box (easy),House keys`).
+- **Keep items** - comma-separated item names that are never dropped; an item is kept when its name starts with one of
+  these names (default `Clue scroll (easy),Scroll box (easy),House keys`).
 
 ## Good to know
 - **Tested** in the Bazaar of Civitas illa Fortis (world 445) on a members account with API 257 (DjuRSBot 0.6.15).
