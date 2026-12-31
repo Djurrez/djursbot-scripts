@@ -3,7 +3,9 @@ package community.hosidiusfruitstall;
 import djurs.api.ClickGuard;
 import djurs.api.Energy;
 import djurs.api.Game;
+import djurs.api.Health;
 import djurs.api.Inventory;
+import djurs.api.Items;
 import djurs.api.Log;
 import djurs.api.Mouse;
 import djurs.api.Objects;
@@ -15,6 +17,7 @@ import djurs.api.Tabs;
 import djurs.api.model.GameObject;
 import djurs.api.model.Item;
 import djurs.api.model.Skill;
+import djurs.coords.WorldPoint;
 import djurs.script.Option;
 import djurs.script.Overlay;
 import djurs.script.Script;
@@ -45,7 +48,7 @@ import java.util.Map;
  */
 @ScriptManifest(
         name = "Hosidius Fruit Stall",
-        version = "1.0.0",
+        version = "1.0.1",
         author = "ziplexx",
         description = "Thieving 25+: steals fruit from the two stalls in the Hosidius house, drops a full inventory at once, and can keep strange fruit for run energy."
 )
@@ -56,10 +59,12 @@ public class HosidiusFruitStall extends Script {
     private static final int EMPTY_STALL_ID = 27537;
     private static final int THIEVING_LEVEL = 25;
 
-    // The two stalls in the house share the same y and are 6 tiles apart. A
-    // wider margin than the distance keeps the western stall from being
-    // skipped; the y/plane filter keeps the market stalls out.
-    private static final int HOUSE_STALL_RANGE = 10;
+    // Exact tiles of the two Fruit Stalls in the house directly north of the
+    // Hosidius magic trees (OSRS wiki). Only stalls on these tiles are used, so
+    // the market stalls with guard dogs can never be chosen, also when starting
+    // at the market.
+    private static final WorldPoint HOUSE_STALL_EAST = new WorldPoint(1801, 3607, 0);
+    private static final WorldPoint HOUSE_STALL_WEST = new WorldPoint(1795, 3607, 0);
 
     // A fruit stall restocks in ~2.4 s, but the client only sees the object as
     // full again later. This margin avoids clicking a stale snapshot (which
@@ -114,12 +119,21 @@ public class HosidiusFruitStall extends Script {
             min = 0, max = 20)
     int dropAtFreeSlots = 0;
 
+    @Option(label = "Stop below HP %", section = "Safety",
+            description = "Stop when hitpoints drop to or below this percentage. 0 = never.",
+            min = 0, max = 99)
+    int stopBelowHp = 30;
+
+    @Option(label = "Stop when in combat", section = "Safety",
+            description = "Stop when the player is interacting (in combat) with something.")
+    boolean stopInCombat = true;
+
     @Option(label = "Keep strange fruit", section = "Strange fruit",
             description = "On = keep strange fruit and eat it for run energy. Off = just drop it (handy with one stall).")
     boolean keepStrangeFruit = false;
 
     @Option(label = "Eat strange fruit", section = "Strange fruit",
-            description = "On = eat kept strange fruit when run energy is low.")
+            description = "On = eat kept strange fruit when run energy is low. Only works together with 'Keep strange fruit'.")
     boolean eatStrangeFruit = true;
 
     @Option(label = "Eat below energy %", section = "Strange fruit",
@@ -167,7 +181,7 @@ public class HosidiusFruitStall extends Script {
         this.startXp = Skills.xpOrUnknown(Skill.THIEVING);
         this.lastXp = this.startXp;
         parseKeepList();
-        Log.info("Hosidius Fruit Stall 1.0.0 start: level=%d, xp=%d, position=%s, radius=%d, bothStalls=%s, dropAt=%d, keepStrange=%s, mouseSpeed=%.1f, energy=%d%%, keep=%s",
+        Log.info("Hosidius Fruit Stall 1.0.1 start: level=%d, xp=%d, position=%s, radius=%d, bothStalls=%s, dropAt=%d, keepStrange=%s, mouseSpeed=%.1f, energy=%d%%, keep=%s",
                 level(), this.startXp, Players.position(), this.searchRadius, this.useBothStalls,
                 this.dropAtFreeSlots, this.keepStrangeFruit, Mouse.speed(), Energy.percent(), this.keepNames);
     }
@@ -260,6 +274,12 @@ public class HosidiusFruitStall extends Script {
     }
 
     private int doCheck() {
+        if (this.stopBelowHp > 0 && Health.percent() > 0 && Health.percent() <= this.stopBelowHp) {
+            return finish("Hitpoints are " + Health.percent() + "% (stop at or below " + this.stopBelowHp + "%).");
+        }
+        if (this.stopInCombat && Players.isInteracting()) {
+            return finish("You are in combat. Stopping to stay safe.");
+        }
         if (level() >= this.targetLevel) {
             return finish("Target level " + this.targetLevel + " reached.");
         }
@@ -464,7 +484,7 @@ public class HosidiusFruitStall extends Script {
         if (Energy.percent() > 5 && !Energy.isRunEnabled()) {
             Energy.setRun(true);
         }
-        if (!this.eatStrangeFruit || Energy.percent() > this.eatBelowEnergy) {
+        if (!this.keepStrangeFruit || !this.eatStrangeFruit || Energy.percent() > this.eatBelowEnergy) {
             return false;
         }
         Item fruit = Inventory.get(STRANGE_FRUIT);
@@ -525,8 +545,25 @@ public class HosidiusFruitStall extends Script {
                     && !hasStealOption(object)) {
                 continue;
             }
+            // Only the two fixed stalls in the house north of the magic trees;
+            // the market stalls with guard dogs are never used.
+            if (!isHouseStall(object)) {
+                continue;
+            }
             out.put(stallKey(object), object);
         }
+    }
+
+    private boolean isHouseStall(GameObject object) {
+        WorldPoint p = object.position();
+        if (p == null) {
+            return false;
+        }
+        return sameTile(p, HOUSE_STALL_EAST) || sameTile(p, HOUSE_STALL_WEST);
+    }
+
+    private static boolean sameTile(WorldPoint a, WorldPoint b) {
+        return a.x() == b.x() && a.y() == b.y() && a.plane() == b.plane();
     }
 
     private GameObject findStealableStall(List<GameObject> stalls) {
@@ -534,25 +571,9 @@ public class HosidiusFruitStall extends Script {
             return null;
         }
 
-        // The list is sorted by x: the first one is the easternmost stall.
-        // Only stalls in the same house (same y and plane, within a small x
-        // distance) take part; that way the market stalls with guard dogs are
-        // never chosen.
-        GameObject east = stalls.get(0);
+        // Only the two house stalls at their fixed tiles are in the list.
         long now = System.currentTimeMillis();
-
-        List<GameObject> house = new ArrayList<>();
-        for (GameObject stall : stalls) {
-            if (stall.position().plane() != east.position().plane()
-                    || Math.abs(stall.position().y() - east.position().y()) > 1
-                    || Math.abs(stall.position().x() - east.position().x()) > HOUSE_STALL_RANGE) {
-                continue;
-            }
-            house.add(stall);
-        }
-        if (house.isEmpty()) {
-            return null;
-        }
+        List<GameObject> house = stalls;
 
         if (!this.useBothStalls) {
             // Stay at one stall: wait for the restock of the last used stall
@@ -666,7 +687,8 @@ public class HosidiusFruitStall extends Script {
     }
 
     private boolean isDroppable(Item item) {
-        return isFruit(item) && !isKept(item);
+        // Noted fruit has the same name as normal fruit, so never drop it either.
+        return isFruit(item) && !Items.isNoted(item.id()) && !isKept(item);
     }
 
     private boolean hasDroppableFruit() {
