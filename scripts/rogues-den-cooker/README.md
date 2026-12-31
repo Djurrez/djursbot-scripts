@@ -47,8 +47,9 @@ in Burthorpe. The banker and the fire are one tile apart, so banking and cooking
 - **Diagnose only** - log nearby NPCs, objects, inventory and interfaces for 4 seconds; does not cook (default off).
 
 ## Good to know
-- **Tested** on a members account in the Rogues' Den on API 257 (DjuRSBot 0.6.15) on 11 and 12 December 2026, in
-  several sessions from a few minutes to multi-hour runs, reaching Cooking levels 56 to 73.
+- **Tested** on a members account in the Rogues' Den on API 148 (DjuRSBot 0.6.3) on 11 and 12 December 2026, in
+  several sessions from a few minutes to multi-hour runs, reaching Cooking levels 56 to 73. The script compiles
+  against the current SDK (API 257) and needs API 114 or newer.
 - **Cooking on a fire** burns more food than a range. Cooking gauntlets help, but the script does not equip them.
 - **Stops by itself** after 5 failed bank opens, 5 failed withdrawals, 3 cooking attempts in a row without progress,
   5 failed cooking starts, 5 travel failures or 10 failures to reach the cooking spot.
