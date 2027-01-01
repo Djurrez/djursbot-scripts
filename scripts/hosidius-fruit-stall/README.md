@@ -58,10 +58,11 @@ threshold is reached) and then drops all fruit at once.
 - Status and log texts are in English only.
 
 ## Good to know
-- **Tested** on a members account at the Hosidius fruit stalls on API 148 (DjuRSBot 0.6.3) on 4 and 11 December 2026:
-  16 sessions across the versions up to v0.12, about 7.5 hours in total, reaching Thieving levels 27 to 53. The
-  script compiles against the current SDK (API 257) and needs API 87 or newer. The 1.0.1 fixes pass the local
-  compile and scan checks; in-game testing of 1.0.1 on API 257 is still to be done.
+- **Tested** on a members account at the Hosidius fruit stalls:
+  - v0.12 on API 148 (DjuRSBot 0.6.3) on 4 and 11 December 2026: 16 sessions, about 7.5 hours in total, reaching
+    Thieving levels 27 to 53.
+  - 1.0.1 on API 257 (DjuRSBot 0.6.15) on 1 January 2027.
+  The script needs API 87 or newer.
 - **Stops by itself** after 10 failed stall clicks, 5 steal timeouts, no Fruit Stall within range for 8 seconds, stalls
   staying empty for 2 minutes, 5 failed drops, 5 failed strange fruit eats, when hitpoints drop to the HP limit, when
   the player is in combat, when the inventory is full of kept items, or when the target level or maximum number of
