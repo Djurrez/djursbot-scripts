@@ -673,6 +673,7 @@ public class RoyalTitans extends Script {
 
     @Override
     public void onStop() {
+        Mouse.setUrgent(false);
         Fast.clearHotkeys();
         if (visit != null) {
             visit.stop("script stopped");
@@ -736,6 +737,7 @@ public class RoyalTitans extends Script {
                 fightTick = Game.tick();
                 arenaMid = null; // new instance
             }
+            Mouse.setUrgent(inArena); // only for this script: the normal speed is too slow to reach the safe tile in time
             if (!inArena) {
                 Fast.clearHotkeys(); // outside the arena just use the mouse (Escape closes the bank there)
             }
