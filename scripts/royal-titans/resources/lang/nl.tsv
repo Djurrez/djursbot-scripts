@@ -1,0 +1,349 @@
+# Dutch translation for Royal Titans (English text<TAB>translation)
+Kills the Royal Titans (Branda and Eldric) solo with your own gear: walls, elementals, the blast, looting and restocking.	Verslaat Branda en Eldric solo met je eigen gear: muren, elementals, de blast, looten en bijvullen.
+Scan gear at the start	Gear scannen bij de start
+Put on your melee set (with ammunition), put your ranged and magic switches and special weapon in the inventory, turn this on and start the script. It fills in the lists below, saves them, turns this option off and stops. Check the lists and start again.	Trek je melee-set aan (met munitie), leg je ranged- en magic-wissels en je special-wapen in de inventory, zet dit aan en start het script. Het vult de lijsten hieronder in, bewaart ze, zet deze optie uit en stopt. Kijk de lijsten na en start dan opnieuw.
+Switches	Wissels
+Default gear for an empty list	Standaard-gear bij lege lijst
+An empty list below is filled in with the mid game setup from the wiki. Melee: Blood Moon + Dual macuahuitl. Ranged: Eclipse Moon + atlatl. Magic: Blue Moon + Twinflame staff. Off = an empty list stays empty.	Een lege lijst hieronder wordt ingevuld met de Mid game-setup van de wiki. Melee: Blood Moon + Dual macuahuitl. Ranged: Eclipse Moon + atlatl. Magic: Blue Moon + Twinflame staff. Uit = een lege lijst blijft leeg.
+Special weapon	Special-wapen
+Brought along and used when there is enough special energy and the titan is in melee range. Empty = none.	Wordt meegenomen en gebruikt zodra er genoeg special energy is en de titan in melee-bereik staat. Leeg = geen.
+Melee gear	Melee-gear
+Item names separated by commas, weapon first. Titans are weak to crush (Zombie axe, Sarachnis cudgel). For example "Zombie axe, Helm of neitiznot, Amulet of glory(6), Fighter torso, Dragon defender".	Itemnamen, gescheiden door komma's, wapen eerst. Titans zijn zwak tegen crush (Zombie axe, Sarachnis cudgel). Bijv. "Zombie axe, Helm of neitiznot, Amulet of glory(6), Fighter torso, Dragon defender".
+Ranged gear	Ranged-gear
+For when the titan is out of melee range and during the blast (ranged is 6x as accurate then). Weapon first. For example "Rune crossbow, Black d'hide body, Black d'hide chaps". Empty = no ranged.	Voor als de titan niet in melee-bereik is en tijdens de blast (ranged raakt dan 6x zo goed). Bijv. "Rune crossbow, Black d'hide body, Black d'hide chaps". Leeg = geen ranged.
+Magic gear	Magic-gear
+For elementals: +70 magic attack (or +39 with full void) always hits. Walls always work. Weapon first. For example "Staff of air, Mystic robe top, Mystic robe bottom". Empty = no switch.	Voor elementals: +70 magic attack (of +39 met full void) = altijd raak. Muren lukken altijd. Bijv. "Staff of air, Mystic robe top, Mystic robe bottom". Leeg = niet wisselen.
+Moon gear	Moon-gear
+Repair Moon gear	Moon-gear repareren
+Reads the charges and goes to Bob in Lumbridge in time. Costs 500 gp per lost charge, so at most 1.5M per piece. Also for the Eclipse and Blue Moon switches. Coins come from the bank.	Leest de charges af en gaat op tijd naar Bob in Lumbridge. Kost 500 gp per verloren charge, dus max 1,5M per deel. Geldt ook voor de Eclipse- en Blue Moon-wissels. Munten komen uit de bank.
+Repair below	Repareren onder
+A whole piece has 3000 charges and loses 1 per 54 seconds of combat. 150 = more than 2 hours left.	Een heel deel heeft 3000 charges en verliest er 1 per 54 seconden gevecht. 150 = nog ruim 2 uur.
+Combat	Gevecht
+Target	Doel
+Order	Volgorde
+BRANDA_FIRST = only Branda until phase 2, then keep both even. KEEP_EVEN = always the titan with the most HP.	BRANDA_FIRST = alleen Branda tot fase 2, daarna gelijk houden. KEEP_EVEN = steeds de titan met het meeste HP.
+HP margin between titans	HP-marge tussen titans
+Only switch target when the other titan has this much more HP.	Pas van doel wisselen als de andere titan zoveel procent meer HP heeft.
+Finish below	Afmaken onder
+A titan below this is only finished when the other one is that low too. After the first kill the stomp of the other one goes through prayer.	Een titan onder dit percentage wordt pas afgemaakt als de andere ook zo laag staat. Na de eerste kill gaat de stomp van de andere door prayer heen.
+Always kill them, only in phase 1, or ignore them.	Altijd doden, alleen in fase 1, of negeren.
+Walls	Muren
+Clear walls	Muren opruimen
+Usually not needed: ranged shoots over the walls. Without ranged gear the script always clears them when a titan cannot be reached.	Meestal niet nodig: met ranged schiet je over de muren heen. Zonder ranged-gear ruimt het script ze altijd op als een titan onbereikbaar is.
+Clear walls from	Muren opruimen vanaf
+tiles	tegels
+Clear walls as soon as there are at least this many wall tiles.	Ruim muren op zodra er minstens zoveel muurtegels staan.
+Phase 2	Fase 2
+Stay on the safe tile	Altijd op de veilige tegel blijven
+Phase 2: on the safe tile during every blast, and in between too, except for melee (see below). Otherwise ranged and waves. Only with ranged gear.	Fase 2: tijdens elke blast op de veilige tegel, en daarbuiten ook, behalve voor melee (zie hieronder). Verder ranged en waves. Alleen met ranged-gear.
+Melee between blasts	Melee tussen de blasts
+After a blast: melee (and the special) until the next one is announced, then straight to the safe tile. Risky: you sometimes miss the tile on the way back (25-50% HP). Not below 70% HP and not on the last titan.	Na een blast melee (en de special) tot de volgende zich aankondigt, dan meteen naar de veilige tegel. Riskant: bij het teruglopen mis je soms de blast (25-50% HP). Niet onder 70% HP en niet bij de laatste titan.
+Offensive prayer	Offensieve prayer
+Turn on Piety, Eagle Eye, Deadeye and so on for the gear you wear.	Piety/Eagle Eye enz. aanzetten bij de gear die je draagt.
+Drink boosts	Boosts drinken
+Drink super combat / super attack + strength / ranging again when the boost wears off.	Super combat / super attack+strength / ranging bijdrinken als de boost wegzakt.
+Controls	Bediening
+Pause between switches	Pauze tussen wissels
+Average pause between two clicks on gear and prayers; every pause is different. 0 = as fast as possible. During a blast the script skips the pauses.	Gemiddelde pauze tussen twee kliks bij gear en prayers; elke pauze is anders. 0 = zo snel mogelijk. Bij een blast slaat het script de pauzes over.
+Switch tabs with F-keys	Tabs wisselen met F-keys
+In the arena, inventory, prayer, magic and combat open with the key set in the game (Settings > Controls > Keybinds). Every key is tested first; if it does not work, the mouse is used.	In de arena gaan inventory, prayer, magic en combat open met de toets die in de game is ingesteld (Settings > Controls > Keybinds). Elke toets wordt eerst getest; werkt hij niet, dan met de muis.
+Survival	Overleven
+Food	Eten
+Eat below	Eten onder
+Eat when your HP drops below this.	Eet als je HP onder dit percentage komt.
+Eat below (last titan)	Eten onder (laatste titan)
+After the first kill the stomp hits through prayer everywhere in the arena, for up to 10.	Na de eerste kill: de stomp raakt dan overal in de arena voor max 10 door prayer heen.
+Combo eating (karambwan)	Combo-eten (karambwan)
+Below the combo limit: normal food and a karambwan in the same tick (for example shark + karambwan = 42 HP). Karambwans are kept for combos as long as there is other food.	Onder de combo-grens eerst gewoon eten en in dezelfde tick een karambwan (bijv. shark + karambwan = 42 HP). Karambwans worden voor combo's bewaard zolang er ander eten is.
+Combo eat below	Combo-eten onder
+Below this HP percentage food + karambwan together; above it only normal food.	Onder dit HP-percentage shark + karambwan tegelijk; daarboven alleen gewoon eten.
+Drink prayer below	Prayer bijdrinken onder
+points	punten
+Prayer potion or super restore below this many prayer points.	Prayer potion of super restore onder dit aantal prayer-punten.
+Fleeing	Vluchten
+Flee below	Vluchten onder
+Without food and below this HP: leave the arena.	Zonder eten en onder dit HP: weg uit de arena.
+Emergency teleport	Noodteleport
+Item name, for example "Falador teleport" or "Ring of dueling" (to Ferox). Empty = Quick-escape through the tunnel.	Itemnaam, bijv. "Falador teleport" of "Ring of dueling" (naar Ferox). Leeg = Quick-escape via de tunnel.
+Supplies	Voorraad
+Minimum food per kill	Minimaal eten per kill
+Restock (or stop) after looting when you have less food than this.	Na het looten bijvullen (of stoppen) als je minder eten hebt dan dit.
+Minimum prayer doses per kill	Minimaal prayer-slokken per kill
+Restock (or stop) after looting when you have fewer prayer/restore doses than this.	Na het looten bijvullen (of stoppen) als je minder prayer/restore-slokken hebt dan dit.
+Restock at the bank	Bijvullen bij de bank
+Out of supplies: leave, go to the bank, prepare the inventory and come back. Off = stop.	Voorraad op: arena uit, naar de bank, inventory opnieuw klaarzetten en terug. Uit = stoppen.
+Bank at Ferox Enclave	Banken bij Ferox Enclave
+Ring of dueling to Ferox: a bank, and the pool restores HP, prayer and run energy. Always leaves with a teleport (Giantsoul amulet, else Teleport to house with your house in Rimmington, else Falador teleport), never on foot through the Wilderness. Without the ring or a teleport it uses the nearest bank.	Met een Ring of dueling naar Ferox: bank, en de pool vult HP, prayer en run energy (geen special attack). Terug altijd met een teleport (Giantsoul amulet, anders Teleport to house (huis in Rimmington), anders Falador teleport), nooit lopend door de Wilderness. Ontbreekt de ring of de teleport, dan de dichtstbijzijnde bank.
+Name of the food, for example "Shark" or "Cooked karambwan".	GE-naam van het eten, bijv. "Shark" of "Cooked karambwan".
+Food per trip	Eten per trip
+pcs	stuks
+0 = fill the rest of the inventory.	0 = de rest van de inventory vol.
+Cooked karambwan for combo eating; comes before the normal food. 0 = none.	Cooked karambwan voor combo-eten; gaat vóór het gewone eten in de inventory. 0 = geen.
+Which melee boost to bring.	Welke melee-boost mee gaat.
+With super attack + strength: this many of each.	Bij super attack + strength: zoveel van elk.
+Of the emergency teleport (tab Survival).	Van de noodteleport (tab Overleven).
+Ammunition	Munitie
+Name, for example "Ruby bolts (e)". When you wear fewer than 500, the whole stack is taken from the bank and equipped. Empty = none.	GE-naam, bijv. "Ruby bolts (e)". Draag je er minder dan 500, dan gaat de hele stapel uit de bank mee en aan. Leeg = geen.
+Bring and fill the rune pouch	Rune pouch meenemen en bijvullen
+Takes the (divine) rune pouch from the bank and fills it with runes for Water Wave and Fire Wave. A rune that does not fit is carried loose.	Pakt de (divine) rune pouch uit de bank en vult hem bij met runen voor Water Wave en Fire Wave. Past een rune er niet in, dan gaat die los mee.
+Runes per trip	Runen per trip
+For this many Water Waves and this many Fire Waves. Refills when less than half is left.	Voor zoveel Water Wave en zoveel Fire Wave. Bijvullen gebeurt zodra er minder dan de helft over is.
+Buying	Inkopen
+Buy once at the start	Eenmalig inkopen bij de start
+Go to the GE at the start and fill up to the amounts below (what is in the bank, inventory or equipped counts). Only once.	Bij de start naar de GE en aanvullen tot de aantallen hieronder (wat al in de bank, inventory of gear zit telt mee). Daarna niet meer.
+Restock at the GE in between	Tussendoor bijkopen
+When the bank has too little food or potions for the next trips, go to the GE after this trip and fill up all supplies to the amounts below. Never buys gear.	Ligt er in de bank te weinig eten of potions voor de volgende trips, dan na deze trip eerst langs de GE en alle voorraad aanvullen tot de aantallen hieronder. Koopt dan nooit gear.
+Restock below	Bijkopen onder
+Restock when the bank has less than this many trips.	Bijkopen zodra er in de bank minder ligt dan voor zoveel trips.
+For combo eating.	Voor combo-eten.
+Used when the prayer potions run out.	Wordt gebruikt als de prayer potions op zijn.
+Of the type in the tab Inventory; with super attack + strength this many of each.	Van het type uit de tab Inventory; bij super attack + strength zoveel van elk.
+Wave casts per element	Wave-casts per element
+Runes for this many Water Waves and this many Fire Waves (elementals and walls).	Runen voor zoveel Water Wave en zoveel Fire Wave (elementals en muren).
+Return and emergency teleports	Teleports voor terugreis en nood
+Of the ammunition in the tab Inventory.	Van de munitie uit de tab Inventory.
+Buy missing gear	Ontbrekende gear kopen
+Buy gear from the lists that is not found anywhere (if the script knows the name). Fire cape, fighter torso, defender, barrows gloves and Ava's cannot be bought.	Gear uit de drie lijsten die nergens te vinden is, kopen (als het script de naam kent). Fire cape, fighter torso, defender, barrows gloves en Ava's kun je niet kopen.
+Buy extra	Extra kopen
+name:amount separated by commas, for example "Death rune:500".	naam:aantal, gescheiden door komma's, bijv. "Death rune:500".
+Raise the offer	Bod verhogen
+steps	stappen
+When an offer does not complete, raise it by 5% this many times.	Als een bod niet vol raakt, zo vaak met 5% verhogen.
+Loot option	Loot-keuze
+Loot, Sacrifice (double pet chance) or Take pages (desiccated pages).	Loot, Sacrifice (dubbele pet-kans) of Take pages (desiccated pages).
+Which titan to loot	Welke titan looten
+Branda (chance of Mystic Vigour), Eldric (chance of Deadeye) or alternating.	Branda (kans op Mystic Vigour), Eldric (kans op Deadeye) of om en om.
+Stop after kills	Stoppen na kills
+0 = continue as long as the supplies last.	0 = doorgaan zolang de voorraad strekt.
+on	aan
+off	uit
+started. Melee=[%s] Ranged=[%s] Magic=[%s] order=%s elementals=%s loot=%s/%s melee phase 2=%s	gestart. Melee=[%s] Ranged=[%s] Magic=[%s] volgorde=%s elementals=%s loot=%s/%s melee fase 2=%s
+starting at step %s	start bij stap %s
+Ranged %s/75: Rune crossbow instead of the Eclipse set	Ranged %s/75: Rune crossbow in plaats van de Eclipse-set
+Scanning gear	Gear scannen
+Scan failed: not all worn items could be read. Nothing was changed	Scan mislukt: niet alle gedragen items konden worden gelezen. Er is niets gewijzigd
+Scan failed: %s. Nothing was changed	Scan mislukt: %s. Er is niets gewijzigd
+scan, old lists: melee=[%s] ranged=[%s] magic=[%s] special=[%s] ammunition=[%s]	scan, oude lijsten: melee=[%s] ranged=[%s] magic=[%s] special=[%s] munitie=[%s]
+Scan done. Melee: %s. Ranged: %s. Magic: %s. Special: %s. Ammunition: %s	Scan klaar. Melee: %s. Ranged: %s. Magic: %s. Special: %s. Munitie: %s
+. Not used:	. Niet gebruikt:
+. NOTE: no ranged gear found	. LET OP: geen ranged-gear gevonden
+. NOTE: no magic gear found for the elementals	. LET OP: geen magic-gear gevonden voor de elementals
+none	geen
+default %s gear: %s	standaard %s-gear: %s
+stopped after %s kills	gestopt na %s kills
+Step	Stap
+Phase	Fase
+Food / prayer	Eten / prayer
+died - script stops. Your gravestone is outside the entrance.	dood gegaan - script stopt. Je grafsteen staat buiten de ingang.
+Died	Dood
+entered the arena	arena binnen
+left the arena	buiten de arena
+%s at %s	%s op %s
+done	gelukt
+failed	niet gelukt
+turning auto retaliate off: %s	auto-retaliate uitzetten: %s
+outside the walls of Ferox at %s: leaving with a teleport right away	buiten de muren van Ferox op %s: meteen weg met een teleport
+shopping: %sx %s = ~%s gp	boodschap: %sx %s = ~%s gp
+Levels too low for the Blood Moon gear (%s), nothing bought. Fill in other melee gear	Levels te laag voor de Blood Moon-gear (%s), niets gekocht. Vul zelf een andere melee-gear in
+To the Grand Exchange	Naar de Grand Exchange
+Cannot reach the GE (%s)	Kan de GE niet bereiken (%s)
+GE: opening the bank to count	GE: bank openen om te tellen
+The bank at the GE does not open	Bank bij de GE gaat niet open
+GE: everything is in stock, nothing to buy	GE: alles is al op voorraad, niets te kopen
+restock: %s. Continuing with what is left	bijkopen: %s. Ik ga door met wat er nog ligt
+GE: buying %sx %s	GE: %sx %s kopen
+GE shopping did not fully work: %s %s. Continuing with what there is.	GE-inkoop niet helemaal gelukt: %s %s. Ik ga verder met wat er is.
+GE shopping done	GE-inkoop klaar
+restocking at the GE: %s	bijkopen op de GE: %s
+%s is there but broken: it gets repaired, not bought	%s is er al maar kapot: wordt gerepareerd, niet gekocht
+gear '%s' is missing and I cannot buy it (unknown or untradeable name)	gear '%s' ontbreekt en kan ik niet kopen (onbekende of niet-verhandelbare naam)
+'Buy extra': cannot read the amount in '%s'	'Extra kopen': aantal niet te lezen in '%s'
+'%s' is not known for the GE; buy it yourself	'%s' ken ik niet voor de GE; koop het zelf
+Filling the rune pouch	Rune pouch bijvullen
+%s does not go into the rune pouch	%s gaat niet in de rune pouch
+filling the rune pouch fails: the runes are carried loose	rune pouch bijvullen lukt niet: de runen gaan los mee
+not everything went into the bank: %s	niet alles kon de bank in: %s
+too few supplies for the next trip	voorraad voor de volgende trip is te klein
+Putting on melee gear for the bank	Melee-gear aandoen voor de bank
+Bank: preparing the inventory	Bank: inventory klaarzetten
+bank: %s of the %s items to deposit, keeping the rest	bank: %s van de %s items opbergen, de rest houden we
+failed, per item	mislukt, per item
+deposited everything at once: %s	alles in een keer opgeborgen: %s
+%s not worn yet (attempt %s/4): opening the bank again	%s nog niet aan (poging %s/4): bank opnieuw openen
+%s is missing (not in the bank)	%s ontbreekt (niet in de bank)
+%s cannot be equipped	%s aantrekken lukt niet
+the Giantsoul amulet is empty: charge it with big bones + law runes and the script teleports to the entrance with it	Giantsoul amulet is leeg: laad hem met big bones + law runes, dan teleporteert het script naar de ingang
+no Ring of dueling or %s left: nearest bank next time	geen Ring of dueling of %s meer in voorraad: volgende keer de dichtstbijzijnde bank
+bank closed while packing (attempt %s/4): opening again	bank ging dicht tijdens het inpakken (poging %s/4): opnieuw openen
+the bank keeps closing: continuing with what we have, supplies not counted	bank blijft dichtgaan: verder met wat we hebben, voorraad niet geteld
+still too little after restocking (%s): trying again in an hour	na het bijkopen nog steeds te weinig (%s): pas over een uur opnieuw proberen
+almost out in the bank: %s - to the GE after this trip	bijna op in de bank: %s - na deze trip naar de GE
+not found in bank/gear: %s	niet gevonden in bank/gear: %s
+tight for a whole kill: %s food, %s prayer doses	krap voor een hele kill: %s eten, %s prayer-slokken
+too little for this trip (%s)	te weinig voor deze trip (%s)
+Still short after the bank: %s	Na de bank nog tekort: %s
+inventory ready: %s food, %s prayer doses	inventory klaar: %s eten, %s prayer-slokken
+no Ring of dueling in the bank	geen Ring of dueling in de bank
+no teleport back in the bank: %s	geen teleport terug in de bank: %s
+Giantsoul amulet: no choice window after Rub, trying the destination on the item	Giantsoul amulet: geen keuzevenster na Rub, bestemming direct op het item proberen
+'%s' not found in the menu of %s: %s	'%s' niet gevonden in het menu van %s: %s
+Ring of dueling to Ferox Enclave	Ring of dueling naar Ferox Enclave
+in Ferox Enclave at %s	in Ferox Enclave op %s
+ring to Ferox fails: nearest bank	ring naar Ferox lukt niet: dichtstbijzijnde bank
+Ferox: drinking from the pool	Ferox: uit de pool drinken
+the pool in Ferox fails, continuing without it	pool in Ferox lukt niet, verder zonder
+no pool found near %s	geen pool gevonden bij %s
+pool %s at %s: prayer %s, HP %s%%	pool %s op %s: prayer %s, HP %s%%
+Ferox: teleporting back	Ferox: teleport terug
+The teleport out of Ferox fails (%s)	Teleport uit Ferox lukt niet (%s)
+No teleport to leave Ferox; I do not walk through the Wilderness	Geen teleport om uit Ferox te vertrekken; ik loop niet door de Wilderness
+No route to the bank that stays inside Ferox	Geen looproute naar de bank die binnen Ferox blijft
+To the bank (%s)	Naar de bank (%s)
+Cannot reach the bank (%s)	Kan de bank niet bereiken (%s)
+Opening the bank	Bank openen
+The bank does not open	Bank gaat niet open
+repairing the Moon gear, charges: %s	Moon-gear repareren, charges: %s
+Repair: taking coins	Reparatie: munten pakken
+Not enough coins for the repair: %s gp needed, %s gp available	Te weinig munten voor de reparatie: %s gp nodig, %s gp aanwezig
+Withdrawing coins for the repair fails	Munten opnemen voor de reparatie lukt niet
+Moon gear is whole again: %s	Moon-gear weer heel: %s
+To Bob in Lumbridge	Naar Bob in Lumbridge
+Cannot reach Bob in Lumbridge (%s)	Kan Bob in Lumbridge niet bereiken (%s)
+Bob: repairing %s	Bob: %s repareren
+The repair at Bob fails (%s)	Reparatie bij Bob lukt niet (%s)
+no %s in the bank	geen %s in de bank
+%s - script stops	%s - script stopt
+dialogue options: %s	dialoog-opties: %s
+Starting the fight	Gevecht starten
+Done: %s kills	Klaar: %s kills
+supplies too low (%s) - to the bank	voorraad te laag (%s) - naar de bank
+Not enough supplies: %s	Niet genoeg voorraad: %s
+no teleport with me to leave Ferox - to the bank first	geen teleport bij me om uit Ferox te komen - eerst naar de bank
+Far from the titans: Giantsoul amulet	Ver van de titans: Giantsoul amulet
+far from the titans (%s): Giantsoul amulet%s	ver van de titans (%s): Giantsoul amulet%s
+no %s with me: to the bank first	geen %s bij me: eerst naar de bank
+Far from the titans: %s	Ver van de titans: %s
+far from the titans (%s): %s%s	ver van de titans (%s): %s%s
+The house teleport lands at %s and not in Rimmington: is your house there?	De house teleport landt op %s en niet in Rimmington: staat je huis daar wel?
+Walking to the Royal Titans	Lopen naar de Royal Titans
+suddenly in Ferox (teleported yourself?): continuing there	ineens in Ferox (zelf geteleporteerd?): daar verder
+already in the arena: not walking on	al in de arena: niet verder lopen
+walking to the entrance: %s (%s)	lopen naar de ingang: %s (%s)
+Cannot reach the entrance (%s)	Kan de ingang niet bereiken (%s)
+Testing F-keys	F-keys testen
+Drinking before the fight	Potten voor het gevecht
+drank before the entrance: Strength %s -> %s, Ranged %s -> %s	gepot voor de ingang: Strength %s -> %s, Ranged %s -> %s
+Preparing gear and prayers	Gear en prayers klaarzetten
+Entering the tunnel	Tunnel in
+Clicking the tunnel fails	Tunnel-klik lukt niet
+no key set for tab %s (Settings > Controls > Keybinds): using the mouse for it	geen toets ingesteld voor tab %s (Settings > Controls > Keybinds): die gaat met de muis
+key %s does not open tab %s: using the mouse for it	toets %s opent tab %s niet: die gaat met de muis
+HP %s%% and not on the safe tile - fleeing	HP %s%% en niet op de veilige tegel - vluchten
+safe tile uncertain, HP %s%% and no food - fleeing	veilige tegel onzeker, HP %s%% en geen eten - vluchten
+Blast: waiting for the safe tile to show	Blast: wachten tot de veilige tegel zichtbaar is
+Camera from above and zoomed out	Camera van bovenaf en uitgezoomd
+camera: zoom %s (minimum %s), pitch %s%%	camera: zoom %s (minimum %s), kanteling %s%%
+(start position)	(beginplek)
+middle of the arena: %s%s	midden van de arena: %s%s
+To the middle rows for phase 2	Naar de middelste rijen voor fase 2
+leaving the landing rows: %s -> %s	van de landingsrijen af: %s -> %s
+teleport animation	teleport-anim
+phase 2 starts (%s), middle %s, me at %s	fase 2 begint (%s), midden %s, ik op %s
+last titan	laatste titan
+phase 2	fase 2
+phase 1	fase 1
+phase 2: position %s (middle %s)	fase 2: positie %s (midden %s)
+Phase 2: to the middle (avoiding the landing spots)	Fase 2: naar het midden (landingsplekken vermijden)
+Done: %s kills - leaving the arena	Klaar: %s kills - arena uit
+out of supplies after %s kills: %s	voorraad op na %s kills: %s
+Out of supplies (%s)	Voorraad op (%s)
+Moon gear almost broken - leaving the arena	Moon-gear bijna stuk - arena uit
+waiting for respawn	wachten op respawn
+Waiting for the titans (%s kills)	Wachten op de titans (%s kills)
+no new tile seen: waiting for the blast on the previous tile %s	geen nieuwe tegel te zien: blast op de vorige tegel %s afwachten
+blast over after %s ticks, HP %s%%, me at %s, tile %s	blast voorbij na %s ticks, HP %s%%, ik op %s, tegel %s
+blast npc %s at %s (real tile %s) tick %s, previous tile %s	blast-npc %s op %s (echte tegel %s) tick %s, vorige tegel %s
+tile uncertain, npcs:%s	tegel onzeker, npcs:%s
+tile uncertain, graphics:%s	tegel onzeker, graphics:%s
+blast is charging but no safe tile found, HP %s%% at %s, previous tile %s - teleporting	blast laadt op maar geen veilige tegel gevonden, HP %s%% op %s, vorige tegel %s - teleporteren
+npc at missed tile: %s '%s' at %s	npc bij gemiste tegel: %s '%s' op %s
+IN WALL	IN MUUR
+danger tile	gevaartegel
+HP %s%% -> %s%% at %s%s%s%s	HP %s%% -> %s%% op %s%s%s%s
+Phase 2: to the safe tile	Fase 2: naar de veilige tegel
+Phase 2: from the safe tile, ranged on %s %s%%	Fase 2: vanaf de veilige tegel, ranged op %s %s%%
+Last titan: waiting for the blast on the safe tile	Laatste titan: blast afwachten op de veilige tegel
+Last titan: ranged on %s %s%%	Laatste titan: ranged op %s %s%%
+FAILED	MISLUKT
+ranged style to %s (slot %s): %s	ranged-stijl naar %s (stand %s): %s
+Phase 2: melee on %s %s%% until the next blast	Fase 2: melee op %s %s%% tot de volgende blast
+blast safe tile at %s, me at %s;%s	blast-safespot op %s, ik op %s;%s
+(on the tile)	(op de tegel)
+(next to it)	(ernaast)
+blast tick %s: me at %s%s, HP %s%%	blast tick %s: ik op %s%s, HP %s%%
+Blast: on the safe tile	Blast: op de safespot
+in danger at %s but no safe tile found	in gevaar op %s maar geen veilige tegel gevonden
+Moving out from under a titan	Onder een titan vandaan
+Stepping away from a wall/explosion	Wegstappen van muur/explosie
+fire	vuur
+No %s spell available for the elemental	Geen %s-spreuk beschikbaar voor de elemental
+elemental: %s of the %s within 3x3 of %s, group %s	elemental: %s van de %s binnen 3x3 van %s, groep %s
+ice	ijs
+Elemental: %s at %s	Elemental: %s op %s
+misclick on an elemental: flag at %s, back to %s	misklik op een elemental: vlag op %s, terug naar %s
+misclick during the blast: flag at %s, back to %s	misklik tijdens de blast: vlag op %s, terug naar %s
+autocast of the Twinflame staff works (varbits %s/%s): one click per group of elementals	autocast van de Twinflame staff werkt (varbits %s/%s): een klik per groep elementals
+no autocast on the Twinflame staff (varbit %s): waves go through the spellbook. Set Fire Wave or Water Wave as autocast.	geen autocast op de Twinflame staff (varbit %s): waves gaan weer via het spellbook. Stel Fire Wave of Water Wave in als autocast.
+walls (%s)	muren (%s)
+Wall: %s	Muur: %s
+Wall: %s (no spell to cast)	Muur: %s (geen spreuk te casten)
+no spell for wall %s, trying '%s'	geen spreuk voor muur %s, probeer '%s'
+Special: %s at %s	Special: %s op %s
+waiting for the body of %s	wachten op het lichaam van %s
+Waiting for the body of %s	Wachten op het lichaam van %s
+Looting: %s from %s	Looten: %s bij %s
+%s from %s, options: %s	%s bij %s, opties: %s
+kill %s looted	kill %s gelootet
+Making room for loot: %s	Plaats maken voor loot: %s
+dropped to make room for loot	gedropt voor loot
+cannot be dropped	droppen lukt niet
+Picking up: %s	Oprapen: %s
+no food left and HP %s%% - fleeing	geen eten meer en HP %s%% - vluchten
+out of prayer - fleeing	prayer op - vluchten
+Fleeing!	Vluchten!
+fled with a teleport tablet to %s	gevlucht met een teleport-tablet naar %s
+fled (%sx without a kill in between) - script stops	gevlucht (%sx zonder kill ertussen) - script stopt
+fled: to Ferox to restore and bank (%s/%s)	gevlucht: naar Ferox om te restoren en te banken (%s/%s)
+exit tunnel not found	uitgangstunnel niet gevonden
+food %s/%s	eten %s/%s
+prayer doses %s/%s	prayer-slokken %s/%s
+turning on Deadeye fails (%s/3)	Deadeye aanzetten lukt niet (%s/3)
+using Deadeye with ranged instead of Eagle Eye	Deadeye gebruikt bij ranged in plaats van Eagle Eye
+%s is still loose in the inventory, %s worn	%s ligt nog los in de inventory, %s om
+, and below 59 Fire Blast (walls) does not work	, en onder 59 lukt Fire Blast (muren) niet
+Magic %s: below 75 Fire Wave does not kill an ice elemental in one cast%s	Magic %s: onder 75 doodt Fire Wave een ijs-elemental niet in één cast%s
+Prayer below 43: no Protect from Melee - the stomp does up to 26 damage!	Prayer onder 43: geen Protect from Melee - stomp tot 26 schade!
+no gear lists filled in: the script switches nothing	geen gear-lijsten ingevuld: het script wisselt niets
+no Water/Fire Blast-Wave-Surge to cast: elementals and walls will not work. Bring runes or a staff.	geen Water/Fire Blast-Wave-Surge te casten: elementals en muren lukken dan niet. Neem runen of een staf mee.
+npc %s '%s' at %s options %s	npc %s '%s' op %s opties %s
+%s anim %s (%s) hp %s%% at %s, me at %s	%s anim %s (%s) hp %s%% op %s, ik op %s
+graphics %s at %s	graphics %s op %s
+could not read the charges of %s	charges van %s niet kunnen aflezen
+no charges recognised after Check on %s; messages: %s	geen charges herkend na Check op %s; berichten: %s
+%s is not in the inventory, cannot repair	%s zit niet in de inventory, kan niet repareren
+Bob does not respond to %s	Bob reageert niet op %s
+%s repaired for %s gp	%s gerepareerd voor %s gp
+no repair option at Bob	geen reparatie-optie bij Bob
+repairing %s costs %s gp, I have %s gp with me (maximum per piece %s)	reparatie van %s kost %s gp, ik heb %s gp bij me (maximum per deel %s)
+repairing %s failed (dialogue: %s)	reparatie van %s niet gelukt (dialoog: %s)
+(you have no weapon equipped)	(je hebt geen wapen vast)
+(you are holding %s)	(je hebt nu %s vast)
+Put on your melee set first%s	Trek eerst je melee-set aan%s
+Limit	Limiet
+Maximum spend	Maximaal uitgeven
+Cost limit for everything bought at the GE since the start of the script. Nothing is bought that goes over it.	Kostenlimiet voor alles wat sinds de start van het script op de GE wordt gekocht. Wat erboven komt, wordt niet gekocht.
+No price known for %s, so the cost limit cannot be checked. Nothing bought	Geen prijs bekend voor %s, dus de kostenlimiet is niet te controleren. Niets gekocht
+shopping total ~%s gp (at most %s with raised offers), available %s gp	inkoop totaal ~%s gp (hooguit %s met verhoogde biedingen), aanwezig %s gp
+Over the maximum spend: up to %s gp needed, %s of %s gp left. Nothing bought	Boven het maximum: tot %s gp nodig, nog %s van %s gp over. Niets gekocht
+Not enough coins: up to %s gp needed, %s gp available. Nothing bought	Te weinig munten: tot %s gp nodig, %s gp aanwezig. Niets gekocht
+No melee gear filled in. Use the option Scan gear at the start, or fill in the lists	Geen melee-gear ingevuld. Gebruik de optie Gear scannen bij de start, of vul de lijsten in
