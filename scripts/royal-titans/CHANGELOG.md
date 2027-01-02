@@ -7,3 +7,4 @@
 - Works with any staff: brings runes for Wave or Blast by Magic level, without what the staff provides.
 - Uses Deadeye when you have unlocked it.
 - Optional buying at the Grand Exchange with a maximum spend (off by default).
+- Loot tracker in the overlay and the log: value this session, per hour and the last loot.

@@ -684,11 +684,14 @@ public class RoyalTitans extends Script {
     @Override
     public Overlay overlay() {
         long mins = Math.max(1, (System.currentTimeMillis() - startedAt) / 60_000);
+        List<LootTracker.Drop> lastLoot = loot.last();
         return new Overlay("Royal Titans")
                 .row(I18n.tr("Status"),  status())
                 .row(I18n.tr("Step"),  stage.name())
                 .row(I18n.tr("Phase"), phase)
                 .row(I18n.tr("Kills"), kills + " (" + (kills * 60 / mins) + "/h)")
+                .row(I18n.tr("Loot"), I18n.tr("%s gp (%s/h)", Overlay.compact(loot.total()), Overlay.compact(loot.total() * 60 / mins)))
+                .row(I18n.tr("Last loot"), lastLoot.isEmpty() ? "-" : LootTracker.text(lastLoot) + " (" + Overlay.compact(LootTracker.value(lastLoot)) + ")")
                 .row(I18n.tr("Food / prayer"), Health.food().size() + " / " + prayerDoses())
                 .row(I18n.tr("Blood Moon"),  moon.summary());
     }
@@ -3517,12 +3520,14 @@ public class RoyalTitans extends Script {
         String option = lootChoice.option;
         setStatus(I18n.tr("Looting: %s from %s", option, Ids.titanName(body.id())));
         Log.info("[titans] " + I18n.tr("%s from %s, options: %s", option, Ids.titanName(body.id()), body.options()));
-        Inventory.Contents before = Inventory.contents();
+        Map<Integer, Long> before = carried();
         if (body.interact(option)) {
-            Inventory.awaitChange(before, 6_000);
+            // not on any change: an arrow from the Ava's can arrive while we still walk to the body
+            Wait.sleepUntil(() -> !gained(before).isEmpty(), 6_000);
             lootedThisRound = true;
             lootedBrandaLast = body.id() == Ids.BRANDA_DEAD;
             kills++;
+            track(body.id() == Ids.BRANDA_DEAD ? "Branda" : "Eldric", gained(before));
             fleesInARow = 0;
             markProgress();
             Log.info("[titans] " + I18n.tr("kill %s looted", kills));
@@ -3567,11 +3572,50 @@ public class RoyalTitans extends Script {
             return false;
         }
         setStatus(I18n.tr("Picking up: %s", item.name()));
-        Inventory.Contents before = Inventory.contents();
-        if (item.take()) {
-            Inventory.awaitChange(before, 4_000);
+        Map<Integer, Long> before = carried();
+        Inventory.Contents contents = Inventory.contents();
+        if (item.take() && Inventory.awaitChange(contents, 4_000)) {
+            track(null, gained(before));
         }
         return true;
+    }
+
+    private final LootTracker loot = new LootTracker();
+
+    private static Map<Integer, Long> carried() {
+        Map<Integer, Long> out = new HashMap<>();
+        for (Item i : Inventory.items()) {
+            if (i != null && i.id() > 0) {
+                out.merge(i.id(), (long) i.quantity(), Long::sum);
+            }
+        }
+        return out;
+    }
+
+    /** What was added since {@code before}, without our own ammunition, arrows from the Ava's and vials. */
+    private List<LootTracker.Drop> gained(Map<Integer, Long> before) {
+        List<LootTracker.Drop> out = new ArrayList<>();
+        LootTracker.gained(before, carried()).forEach((id, n) -> {
+            djurs.api.model.ItemDefinition d = djurs.api.Items.definition(id).orElse(null);
+            String name = d == null || d.name() == null ? "item " + id : d.name();
+            if (name.equalsIgnoreCase(JUNK) || name.equalsIgnoreCase(VIAL) || name.equalsIgnoreCase(ammoName.trim())) {
+                return;
+            }
+            // notes have no price of their own
+            int priced = d != null && d.noted() ? d.unnotedId() : id;
+            out.add(new LootTracker.Drop(name, n, id == MoonGear.COINS ? n : n * Math.max(0, Prices.price(priced))));
+        });
+        return out;
+    }
+
+    /** {@code titan} null = picked up from the ground, belongs to the previous kill. */
+    private void track(String titan, List<LootTracker.Drop> drops) {
+        if (titan == null && drops.isEmpty()) {
+            return;
+        }
+        loot.add(drops, titan != null);
+        Log.info("[titans] " + I18n.tr("loot: %s (%s gp), this session %s gp", drops.isEmpty() ? I18n.tr("none") : LootTracker.text(drops),
+                Overlay.thousands(LootTracker.value(drops)), Overlay.thousands(loot.total())));
     }
 
     // ------------------------------------------------------------------

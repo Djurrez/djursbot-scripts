@@ -347,3 +347,6 @@ Takes the (divine) rune pouch from the bank and fills it with runes for your Wav
 For this many casts against each element: Wave, or Blast below level 65 (water) and 75 (fire). Refills when less than half is left.	Voor zoveel casts per element: Wave, of Blast onder level 65 (water) en 75 (vuur). Bijvullen gebeurt zodra er minder dan de helft over is.
 Runes for this many Wave or Blast casts of each element (elementals and walls).	Runen voor zoveel Wave- of Blast-casts van elk element (elementals en muren).
 spells: %s and %s, staff: %s, runes to bring: %s	spreuken: %s en %s, staf: %s, runen mee: %s
+loot: %s (%s gp), this session %s gp	loot: %s (%s gp), deze sessie %s gp
+%s gp (%s/h)	%s gp (%s/u)
+Last loot	Laatste loot

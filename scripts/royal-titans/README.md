@@ -38,6 +38,8 @@ You can also type the item names yourself, with the weapon first in every list.
 - **Elemental Blast:** walks to the safe tile and stays there until the hits have landed.
 - **Phase 2:** stays on the safe tile with ranged and waves. Melee between blasts is an option, off by default.
 - **After a kill:** loots, and leaves when the supplies are too low for another kill.
+- **Loot tracker:** the overlay shows the value of the loot this session, per hour, and the last loot. It starts again at zero
+  when you restart the script. Untradeable items count as 0 gp.
 - **Banking at Ferox Enclave:** bank, pool, and back with a teleport. It never walks through the Wilderness.
 - **Fleeing:** leaves without food below the HP you set, or without prayer. Stops after fleeing 3 times without a kill.
 
