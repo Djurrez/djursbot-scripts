@@ -737,14 +737,16 @@ public class RoyalTitans extends Script {
                 fightTick = Game.tick();
                 arenaMid = null; // new instance
             }
-            Mouse.setUrgent(inArena); // only for this script: the normal speed is too slow to reach the safe tile in time
             if (!inArena) {
+                Mouse.setUrgent(false);
                 Fast.clearHotkeys(); // outside the arena just use the mouse (Escape closes the bank there)
             }
             Log.info("[titans] " + I18n.tr("%s at %s", inArena ? I18n.tr("entered the arena") : I18n.tr("left the arena"),
                     Players.position()));
         }
         if (inArena) {
+            // Only for this script: the normal speed is too slow to reach the safe tile in time. It expires after 5 s, so ask again.
+            Mouse.setUrgent(true);
             if (useFkeys) {
                 if (tabKeys == null) {
                     testTabKeys(); // only when the script was started in the arena
