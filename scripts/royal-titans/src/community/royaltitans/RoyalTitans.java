@@ -282,12 +282,12 @@ public class RoyalTitans extends Script {
     String ammoName = "";
 
     @Option(tab = "Inventory", section = "Rune pouch", label = "Bring and fill the rune pouch",
-            description = "Takes the (divine) rune pouch from the bank and fills it with runes for Water Wave and Fire Wave."
+            description = "Takes the (divine) rune pouch from the bank and fills it with runes for your Wave or Blast spells."
                     + " A rune that does not fit is carried loose.")
     boolean useRunePouch = true;
 
     @Option(tab = "Inventory", section = "Rune pouch", label = "Runes per trip", unit = "casts", min = 20, max = 1000,
-            description = "For this many Water Waves and this many Fire Waves. Refills when less than half is left.")
+            description = "For this many casts against each element: Wave, or Blast below level 65 (water) and 75 (fire). Refills when less than half is left.")
     int runeCasts = 200;
 
     // ------------------------------------------------------------------
@@ -329,8 +329,8 @@ public class RoyalTitans extends Script {
     @Option(tab = "Buying", section = "Supplies", label = "Ranging potion(4)", unit = "pcs", min = 0, max = 1000)
     int buyRanging = 15;
 
-    @Option(tab = "Buying", section = "Supplies", label = "Wave casts per element", unit = "casts", min = 0, max = 10000,
-            description = "Runes for this many Water Waves and this many Fire Waves (elementals and walls).")
+    @Option(tab = "Buying", section = "Supplies", label = "Casts per element", unit = "casts", min = 0, max = 10000,
+            description = "Runes for this many Wave or Blast casts of each element (elementals and walls).")
     int buyWaveCasts = 400;
 
     @Option(tab = "Buying", section = "Supplies", label = "Return and emergency teleports", unit = "pcs", min = 0, max = 500)
@@ -1099,22 +1099,13 @@ public class RoyalTitans extends Script {
     private static final int[] POUCHES = {27281, 27509, 12791, 24416};
     /** What goes into the pouch first; a normal pouch only holds 3 kinds. */
     private static final List<Runes.Rune> POUCH_ORDER =
-            List.of(Runes.Rune.AIR, Runes.Rune.BLOOD, Runes.Rune.FIRE, Runes.Rune.WATER);
+            List.of(Runes.Rune.AIR, Runes.Rune.BLOOD, Runes.Rune.DEATH, Runes.Rune.FIRE, Runes.Rune.WATER);
     private static final int POUCH_MAX = 16_000;
     private int pouchTries;
 
-    /** Runes for this many Water Waves and this many Fire Waves. */
+    /** Runes for this many casts against both elements: Wave or Blast by level, without what the staff provides. */
     private Map<Runes.Rune, Integer> waveRunes(int casts) {
-        Map<Runes.Rune, Integer> total = new EnumMap<>(Runes.Rune.class);
-        for (Spell s : new Spell[]{Spell.WATER_WAVE, Spell.FIRE_WAVE}) {
-            Runes.cost(s).forEach((r, n) -> total.merge(r, n * casts, Integer::sum));
-        }
-        // The Twinflame staff provides fire and water: only air and blood are needed then.
-        if (names(magicGear).stream().anyMatch(TWINFLAME::equalsIgnoreCase)) {
-            total.remove(Runes.Rune.FIRE);
-            total.remove(Runes.Rune.WATER);
-        }
-        return total;
+        return CastRunes.needed(Skills.realLevel(Skill.MAGIC), magicStaff(), casts, Runes::cost);
     }
 
     /** Inventory and pouch together, without what a staff provides. */
@@ -3018,8 +3009,9 @@ public class RoyalTitans extends Script {
             return false;
         }
         wear(magicGear);
-        if ((Inventory.contains(TWINFLAME) || !hasRunes(spell, false))
-                && !Wait.sleepUntil(() -> Equipment.isWearing(TWINFLAME), 1_200)) {
+        String staff = magicStaff();
+        if (staff != null && (TWINFLAME.equalsIgnoreCase(staff) && Inventory.contains(staff) || !hasRunes(spell, false))
+                && !Wait.sleepUntil(() -> Equipment.isWearing(staff), 1_200)) {
             return true; // the staff must really be on; again next round
         }
         if (mustMove() || holdTile != null && !tileConfirmed && fireTick < holdTick) {
@@ -3233,9 +3225,10 @@ public class RoyalTitans extends Script {
         Spell spell = bestSpell(fire ? WATER_WALL : FIRE_WALL);
         if (spell != null) {
             setStatus(I18n.tr("Wall: %s", spell.displayName()));
-            if (!hasRunes(spell, false) && !Equipment.isWearing(TWINFLAME)) {
-                wear(TWINFLAME); // it provides the fire and water
-                if (!Wait.sleepUntil(() -> Equipment.isWearing(TWINFLAME), 1_200)) {
+            String staff = magicStaff();
+            if (staff != null && !hasRunes(spell, false) && !Equipment.isWearing(staff)) {
+                wear(staff); // it provides the missing runes
+                if (!Wait.sleepUntil(() -> Equipment.isWearing(staff), 1_200)) {
                     return true;
                 }
             }
@@ -3256,7 +3249,7 @@ public class RoyalTitans extends Script {
         return true;
     }
 
-    private static Spell bestSpell(Spell[] options) {
+    private Spell bestSpell(Spell[] options) {
         for (Spell s : options) {
             // canCast only looks at the level and spellbook, not at runes
             if (Magic.canCast(s) && (hasRunes(s, false) || hasRunes(s, true))) {
@@ -3268,14 +3261,20 @@ public class RoyalTitans extends Script {
 
     private static final String TWINFLAME = "Twinflame staff";
 
-    /** Enough runes for a cast? With {@code staff} fire and water from the Twinflame staff count (the API does not know that staff). */
-    private static boolean hasRunes(Spell s, boolean staff) {
-        if (staff && !Equipment.isWearing(TWINFLAME) && !Inventory.contains(TWINFLAME)) {
+    /** The staff from the magic list that provides runes, or null. */
+    private String magicStaff() {
+        return names(magicGear).stream().filter(n -> !CastRunes.staff(n).isEmpty()).findFirst().orElse(null);
+    }
+
+    /** Enough runes for a cast? With {@code staff} the runes from our own staff count, also while it is still in the inventory. */
+    private boolean hasRunes(Spell s, boolean staff) {
+        String own = staff ? magicStaff() : null;
+        if (staff && (own == null || !Equipment.isWearing(own) && !Inventory.contains(own))) {
             return false;
         }
+        Set<Runes.Rune> free = CastRunes.staff(own);
         for (Map.Entry<Runes.Rune, Integer> e : Runes.cost(s).entrySet()) {
-            boolean free = staff && (e.getKey() == Runes.Rune.FIRE || e.getKey() == Runes.Rune.WATER);
-            if (!free && Runes.count(e.getKey()) < e.getValue()) {
+            if (!free.contains(e.getKey()) && Runes.count(e.getKey()) < e.getValue()) {
                 return false;
             }
         }
@@ -3936,6 +3935,9 @@ public class RoyalTitans extends Script {
 
     private void warnSetup() {
         int magic = Skills.realLevel(Skill.MAGIC);
+        Spell water = CastRunes.spell(magic, true);
+        Spell fire = CastRunes.spell(magic, false);
+        Log.info("[titans] " + I18n.tr("spells: %s and %s, staff: %s, runes to bring: %s", water, fire, magicStaff(), waveRunes(1).keySet()));
         if (magic < 75) {
             Log.warn("[titans] " + I18n.tr("Magic %s: below 75 Fire Wave does not kill an ice elemental in one cast%s",
                     magic, magic < 59 ? I18n.tr(", and below 59 Fire Blast (walls) does not work") : ""));

@@ -85,9 +85,7 @@ Of the emergency teleport (tab Survival).	Van de noodteleport (tab Overleven).
 Ammunition	Munitie
 Name, for example "Ruby bolts (e)". When you wear fewer than 500, the whole stack is taken from the bank and equipped. Empty = none.	GE-naam, bijv. "Ruby bolts (e)". Draag je er minder dan 500, dan gaat de hele stapel uit de bank mee en aan. Leeg = geen.
 Bring and fill the rune pouch	Rune pouch meenemen en bijvullen
-Takes the (divine) rune pouch from the bank and fills it with runes for Water Wave and Fire Wave. A rune that does not fit is carried loose.	Pakt de (divine) rune pouch uit de bank en vult hem bij met runen voor Water Wave en Fire Wave. Past een rune er niet in, dan gaat die los mee.
 Runes per trip	Runen per trip
-For this many Water Waves and this many Fire Waves. Refills when less than half is left.	Voor zoveel Water Wave en zoveel Fire Wave. Bijvullen gebeurt zodra er minder dan de helft over is.
 Buying	Inkopen
 Buy once at the start	Eenmalig inkopen bij de start
 Go to the GE at the start and fill up to the amounts below (what is in the bank, inventory or equipped counts). Only once.	Bij de start naar de GE en aanvullen tot de aantallen hieronder (wat al in de bank, inventory of gear zit telt mee). Daarna niet meer.
@@ -98,8 +96,6 @@ Restock when the bank has less than this many trips.	Bijkopen zodra er in de ban
 For combo eating.	Voor combo-eten.
 Used when the prayer potions run out.	Wordt gebruikt als de prayer potions op zijn.
 Of the type in the tab Inventory; with super attack + strength this many of each.	Van het type uit de tab Inventory; bij super attack + strength zoveel van elk.
-Wave casts per element	Wave-casts per element
-Runes for this many Water Waves and this many Fire Waves (elementals and walls).	Runen voor zoveel Water Wave en zoveel Fire Wave (elementals en muren).
 Return and emergency teleports	Teleports voor terugreis en nood
 Of the ammunition in the tab Inventory.	Van de munitie uit de tab Inventory.
 Buy missing gear	Ontbrekende gear kopen
@@ -347,3 +343,7 @@ shopping total ~%s gp (at most %s with raised offers), available %s gp	inkoop to
 Over the maximum spend: up to %s gp needed, %s of %s gp left. Nothing bought	Boven het maximum: tot %s gp nodig, nog %s van %s gp over. Niets gekocht
 Not enough coins: up to %s gp needed, %s gp available. Nothing bought	Te weinig munten: tot %s gp nodig, %s gp aanwezig. Niets gekocht
 No melee gear filled in. Use the option Scan gear at the start, or fill in the lists	Geen melee-gear ingevuld. Gebruik de optie Gear scannen bij de start, of vul de lijsten in
+Takes the (divine) rune pouch from the bank and fills it with runes for your Wave or Blast spells. A rune that does not fit is carried loose.	Pakt de (divine) rune pouch uit de bank en vult hem bij met runen voor je Wave- of Blast-spreuken. Past een rune er niet in, dan gaat die los mee.
+For this many casts against each element: Wave, or Blast below level 65 (water) and 75 (fire). Refills when less than half is left.	Voor zoveel casts per element: Wave, of Blast onder level 65 (water) en 75 (vuur). Bijvullen gebeurt zodra er minder dan de helft over is.
+Runes for this many Wave or Blast casts of each element (elementals and walls).	Runen voor zoveel Wave- of Blast-casts van elk element (elementals en muren).
+spells: %s and %s, staff: %s, runes to bring: %s	spreuken: %s en %s, staf: %s, runen mee: %s

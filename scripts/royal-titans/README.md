@@ -18,13 +18,19 @@ You can also type the item names yourself, with the weapon first in every list.
 ## Requirements
 - Members account that can enter the Royal Titans' lair.
 - Prayer 43 for Protect from Melee. Without it the stomp does up to 26 damage.
-- Magic 75 is recommended, so a wave kills an elemental in one cast.
-- Melee gear, a ranged weapon with ammunition, and a staff with runes for Fire Wave and Water Wave (or the best Blast or Wave
-  you can cast). With a Twinflame staff, set a wave as autocast yourself.
+- Magic 59 for both Blast spells. 75 is recommended, so a wave kills an elemental in one cast.
+- Melee gear, a ranged weapon with ammunition, and a staff with runes (see below).
 - In the bank: food and Prayer potion(4), and optionally Super combat potion(4) and Ranging potion(4). One kill takes about
   20 doses of prayer potion.
 - For Ferox Enclave: a Ring of dueling and a teleport back. That is a charged Giantsoul amulet, Teleport to house **with your
   house in Rimmington**, or Falador teleport. Keep teleport tablets in the bank too: the script flees with those.
+
+## Staff and runes
+- **Twinflame staff:** set a wave as autocast yourself. One click then kills an elemental.
+- **Any other staff:** the script casts from the spellbook, which is slower. One staff is enough for both elements.
+- The script brings runes for the best Wave or Blast at your Magic level (Water Wave from 65, Fire Wave from 75) and leaves out
+  what your staff provides. A steam battlestaff provides both fire and water.
+- Tomes are not counted: the script still brings those runes.
 
 ## What it does
 - **Phase 1:** attacks with melee when the titan is in reach, otherwise with ranged. Keeps away from walls.
